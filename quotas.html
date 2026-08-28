@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Quotas</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #26354a;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 235px;
+    height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #102c4c,
+        #173f67
+    );
+
+    padding: 30px 18px;
+}
+
+.sidebar-logo {
+    color: white;
+    text-align: center;
+
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.sidebar-subtitle {
+    color: #b9cce0;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    margin: 7px 0 35px;
+}
+
+.nav-button {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    margin-bottom: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #dce8f4;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.nav-button.active {
+    background: white;
+
+    color: #173f67;
+
+    font-weight: bold;
+}
+
+.main-content {
+    margin-left: 235px;
+
+    padding: 35px 45px;
+}
+
+header h1 {
+    color: #173f67;
+
+    font-size: 30px;
+
+    margin-bottom: 7px;
+}
+
+header p {
+    color: #7b8796;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+.dashboard-card {
+    background: white;
+
+    border-radius: 17px;
+
+    padding: 28px;
+
+    border: 1px solid #e4eaf1;
+
+    box-shadow:
+        0 8px 25px rgba(36,57,80,.06);
+
+    margin-bottom: 20px;
+}
+
+.dashboard-card h2 {
+    color: #173f67;
+
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    color: #7b8796;
+
+    font-size: 13px;
+}
+
+.quota-item {
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+}
+
+.quota-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+}
+
+.quota-name {
+    font-weight: bold;
+
+    color: #173f67;
+}
+
+.quota-percent {
+    font-weight: bold;
+
+    color: #28618f;
+}
+
+.progress {
+    height: 10px;
+
+    background: #e7edf3;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+
+    background: #28618f;
+
+    border-radius: 20px;
+}
+
+.empty-message {
+    text-align: center;
+
+    padding: 35px;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    color: #8b96a5;
+}
+
+.motivation {
+    margin-top: 25px;
+
+    background: #fff8df;
+
+    border-left: 5px solid #e2b83f;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    color: #66582b;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        FairLock
+    </div>
+
+    <div class="sidebar-subtitle">
+        Smart Digital Classroom
+    </div>
+
+
+    <button
+        onclick="location.href='Dashboard.html'"
+        class="nav-button"
+    >
+        🏠 Dashboard
+    </button>
+
+
+    <button
+        onclick="location.href='Assessment.html'"
+        class="nav-button"
+    >
+        📝 Assessment To Do
+    </button>
+
+
+    <button
+        onclick="location.href='quotas.html'"
+        class="nav-button active"
+    >
+        🎯 Quotas To Achieve
+    </button>
+
+
+    <button
+        onclick="location.href='pastactivities.html'"
+        class="nav-button"
+    >
+        📚 Past Activities
+    </button>
+
+
+    <button
+        onclick="location.href='profile.html'"
+        class="nav-button"
+    >
+        👤 Profile
+    </button>
+
+
+    <button
+        onclick="location.href='settings.html'"
+        class="nav-button"
+    >
+        ⚙ Settings
+    </button>
+
+</div>
+
+
+
+<div class="main-content">
+
+<header>
+
+    <h1>
+        Quotas To Achieve
+    </h1>
+
+    <p>
+        Track your weekly participation and learning goals.
+    </p>
+
+</header>
+
+
+
+<div class="dashboard-card">
+
+    <h2>
+        🎯 This Week's Quota
+    </h2>
+
+    <p>
+        Your participation and assessment
+        progress through FairLock.
+    </p>
+
+
+    <div id="quotaList">
+
+        <div class="quota-item">
+
+            <div class="quota-header">
+
+                <span class="quota-name">
+                    Class Participation
+                </span>
+
+                <span
+                    class="quota-percent"
+                    id="participationPercent"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    id="participationBar"
+                    style="width:0%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="quota-item">
+
+            <div class="quota-header">
+
+                <span class="quota-name">
+                    Assessment Completion
+                </span>
+
+                <span
+                    class="quota-percent"
+                    id="assessmentPercent"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    id="assessmentBar"
+                    style="width:0%"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="quota-item">
+
+            <div class="quota-header">
+
+                <span class="quota-name">
+                    Learning Activities
+                </span>
+
+                <span
+                    class="quota-percent"
+                    id="activityPercent"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar"
+                    id="activityBar"
+                    style="width:0%"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="motivation">
+
+    <strong>
+        🌟 Keep going!
+    </strong>
+
+    <br>
+
+    “Learning is not about being perfect.
+    It is about becoming better every day.”
+
+    <br><br>
+
+    <strong>
+        — Dymmples Gwynn A. Gomez
+    </strong>
+
+    <br>
+
+    Developer of FairLock
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function loadQuotas() {
+
+    const activities =
+        JSON.parse(
+            localStorage.getItem(
+                "activities"
+            )
+        ) || [];
+
+
+    const total =
+        activities.length;
+
+
+    let completed = 0;
+
+    let totalScore = 0;
+
+
+    activities.forEach(
+        function(activity) {
+
+            const score =
+                Number(
+                    activity.score || 0
+                );
+
+
+            totalScore += score;
+
+
+            if(score >= 50) {
+
+                completed++;
+
+            }
+
+        }
+    );
+
+
+    const assessment =
+        total > 0
+        ? Math.round(
+            (completed / total) * 100
+        )
+        : 0;
+
+
+    const average =
+        total > 0
+        ? Math.round(
+            totalScore / total
+        )
+        : 0;
+
+
+    document.getElementById(
+        "assessmentPercent"
+    ).textContent =
+        assessment + "%";
+
+
+    document.getElementById(
+        "assessmentBar"
+    ).style.width =
+        assessment + "%";
+
+
+    document.getElementById(
+        "activityPercent"
+    ).textContent =
+        average + "%";
+
+
+    document.getElementById(
+        "activityBar"
+    ).style.width =
+        average + "%";
+
+
+    document.getElementById(
+        "participationPercent"
+    ).textContent =
+        average + "%";
+
+
+    document.getElementById(
+        "participationBar"
+    ).style.width =
+        average + "%";
+
+}
+
+
+loadQuotas();
+
+</script>
+
+
+</body>
+</html>

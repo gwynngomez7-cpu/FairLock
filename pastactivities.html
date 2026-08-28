@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FairLock - Past Activities</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+        ========================================= */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                #f4f7fb;
+
+            color: #26354a;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 235px;
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #102c4c,
+                    #173f67
+                );
+
+            padding: 30px 18px;
+
+            box-shadow:
+                5px 0 25px rgba(0, 0, 0, 0.08);
+
+            z-index: 10;
+
+        }
+
+
+        .sidebar-logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 40px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .sidebar-logo::after {
+
+            content: "Smart Digital Classroom";
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #b9cce0;
+
+            font-size: 9px;
+
+            font-weight: normal;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        /* =========================================
+           NAVIGATION BUTTONS
+        ========================================= */
+
+        .nav-button {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            margin-bottom: 10px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: transparent;
+
+            color: #dce8f4;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .nav-button:hover {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            transform: translateX(3px);
+
+        }
+
+
+        .nav-button.active {
+
+            background:
+                #ffffff;
+
+            color: #173f67;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+
+            margin-left: 235px;
+
+            min-height: 100vh;
+
+            padding: 35px 45px;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        header h1 {
+
+            font-size: 30px;
+
+            color: #173f67;
+
+        }
+
+
+        header p {
+
+            margin-top: 6px;
+
+            color: #7a8797;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           PAGE INTRO
+        ========================================= */
+
+        .page-intro {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #173f67,
+                    #28618f
+                );
+
+            color: white;
+
+            border-radius: 18px;
+
+            padding: 28px 32px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 10px 25px rgba(23, 63, 103, 0.15);
+
+        }
+
+
+        .page-intro h2 {
+
+            font-size: 22px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .page-intro p {
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: #e5eef7;
+
+        }
+
+
+        /* =========================================
+           CARD
+        ========================================= */
+
+        .dashboard-card {
+
+            background: white;
+
+            border-radius: 17px;
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border: 1px solid #e4eaf1;
+
+            box-shadow:
+                0 8px 25px rgba(36, 57, 80, 0.06);
+
+        }
+
+
+        .dashboard-card h2 {
+
+            color: #173f67;
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .dashboard-card > p {
+
+            color: #7b8796;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           ACTIVITY SUMMARY
+        ========================================= */
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .summary-card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 22px;
+
+            border:
+                1px solid #e5eaf0;
+
+            box-shadow:
+                0 6px 18px rgba(35, 50, 70, 0.05);
+
+        }
+
+
+        .summary-icon {
+
+            font-size: 25px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .summary-number {
+
+            font-size: 27px;
+
+            font-weight: bold;
+
+            color: #173f67;
+
+        }
+
+
+        .summary-label {
+
+            margin-top: 5px;
+
+            color: #7b8796;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           TABLE
+        ========================================= */
+
+        .table-container {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            margin-top: 25px;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 650px;
+
+        }
+
+
+        thead {
+
+            background:
+                #eef4f9;
+
+        }
+
+
+        th {
+
+            padding: 15px;
+
+            text-align: left;
+
+            font-size: 12px;
+
+            color: #526579;
+
+            font-weight: bold;
+
+            border-bottom:
+                1px solid #dfe6ed;
+
+        }
+
+
+        td {
+
+            padding: 16px 15px;
+
+            font-size: 13px;
+
+            color: #4d5d70;
+
+            border-bottom:
+                1px solid #edf0f3;
+
+        }
+
+
+        tbody tr {
+
+            transition: 0.2s;
+
+        }
+
+
+        tbody tr:hover {
+
+            background:
+                #f8fafc;
+
+        }
+
+
+        /* =========================================
+           STATUS
+        ========================================= */
+
+        .status {
+
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+        }
+
+
+        .status-needs {
+
+            background:
+                #fff0e7;
+
+            color:
+                #d86d35;
+
+        }
+
+
+        .status-failed {
+
+            background:
+                #ffe9ec;
+
+            color:
+                #c94d60;
+
+        }
+
+
+        .status-completed {
+
+            background:
+                #e7f7ef;
+
+            color:
+                #32865b;
+
+        }
+
+
+        /* =========================================
+           SCORE
+        ========================================= */
+
+        .score {
+
+            font-weight: bold;
+
+            color: #173f67;
+
+        }
+
+
+        .score-low {
+
+            color: #d15c61;
+
+        }
+
+
+        /* =========================================
+           EMPTY MESSAGE
+        ========================================= */
+
+        .empty-message {
+
+            padding: 35px;
+
+            text-align: center;
+
+            color: #8b96a5;
+
+            background:
+                #f8fafc;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+
+                width: 190px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 190px;
+
+                padding: 30px;
+
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                padding: 18px;
+
+            }
+
+
+            .sidebar-logo {
+
+                margin-bottom: 20px;
+
+            }
+
+
+            .nav-button {
+
+                display: inline-block;
+
+                width: auto;
+
+                margin-right: 5px;
+
+                margin-bottom: 5px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 20px;
+
+            }
+
+
+            header h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <div class="sidebar">
+
+
+        <div class="sidebar-logo">
+            FairLock
+        </div>
+
+
+        <button
+            onclick="location.href='dashboard.html'"
+            class="nav-button"
+        >
+            🏠 Dashboard
+        </button>
+
+
+        <button
+            onclick="location.href='assessment.html'"
+            class="nav-button"
+        >
+            📝 Assessment To Do
+        </button>
+
+
+        <button
+            onclick="location.href='quotas.html'"
+            class="nav-button"
+        >
+            🎯 Quotas To Achieve
+        </button>
+
+
+        <button
+            onclick="location.href='pastactivities.html'"
+            class="nav-button active"
+        >
+            📚 Past Activities
+        </button>
+
+
+        <button
+            onclick="location.href='profile.html'"
+            class="nav-button"
+        >
+            👤 Profile
+        </button>
+
+
+        <button
+            onclick="location.href='settings.html'"
+            class="nav-button"
+        >
+            ⚙ Settings
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <div class="main-content">
+
+
+        <header>
+
+            <div>
+
+                <h1>
+                    Past Activities
+                </h1>
+
+                <p>
+                    Review your previous assessments and classroom activities.
+                </p>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             INTRODUCTION
+        ========================================= -->
+
+        <div class="page-intro">
+
+            <h2>
+                📚 Your Learning Activity History
+            </h2>
+
+            <p>
+                FairLock keeps a record of your completed activities
+                and assessments so you can monitor your learning
+                progress and identify activities that may need
+                improvement.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================================
+             SUMMARY
+        ========================================= -->
+
+        <div class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📋
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="totalActivities"
+                >
+                    0
+                </div>
+
+                <div class="summary-label">
+                    Total Activities
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    ⚠️
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="attentionActivities"
+                >
+                    0
+                </div>
+
+                <div class="summary-label">
+                    Activities Needing Attention
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📈
+                </div>
+
+                <div
+                    class="summary-number"
+                    id="averageScore"
+                >
+                    0%
+                </div>
+
+                <div class="summary-label">
+                    Recorded Average
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             PAST ACTIVITIES CARD
+        ========================================= -->
+
+        <div class="dashboard-card">
+
+
+            <h2>
+                Activities That Need Attention
+            </h2>
+
+
+            <p>
+                Activities and assessments below 50%
+                are displayed here.
+            </p>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Lesson / Activity
+                            </th>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="failedActivities">
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             ALL ACTIVITY RECORDS
+        ========================================= -->
+
+        <div class="dashboard-card">
+
+
+            <h2>
+                📊 Activity Records
+            </h2>
+
+
+            <p>
+                Your recorded FairLock activities will appear here.
+            </p>
+
+
+            <div
+                id="allActivities"
+                style="margin-top:20px;"
+            >
+
+                <div class="empty-message">
+                    No activity records available yet.
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <script>
+
+        loadStudent();
+
+        displayFailedActivities();
+
+
+        /*
+         * Read saved activity information
+         * from localStorage.
+         */
+
+        function loadPastActivitySummary() {
+
+            const activities =
+                JSON.parse(
+                    localStorage.getItem("activities")
+                ) || [];
+
+
+            const total =
+                activities.length;
+
+
+            let attention = 0;
+
+            let totalScore = 0;
+
+
+            activities.forEach(
+                function(activity) {
+
+                    const score =
+                        Number(
+                            activity.score || 0
+                        );
+
+
+                    totalScore += score;
+
+
+                    if (score < 50) {
+
+                        attention++;
+
+                    }
+
+                }
+            );
+
+
+            const average =
+                total > 0
+                ? Math.round(
+                    totalScore / total
+                )
+                : 0;
+
+
+            document.getElementById(
+                "totalActivities"
+            ).textContent = total;
+
+
+            document.getElementById(
+                "attentionActivities"
+            ).textContent = attention;
+
+
+            document.getElementById(
+                "averageScore"
+            ).textContent =
+                average + "%";
+
+
+            displayAllActivities(
+                activities
+            );
+
+        }
+
+
+
+        /*
+         * DISPLAY ALL ACTIVITIES
+         */
+
+        function displayAllActivities(
+            activities
+        ) {
+
+            const container =
+                document.getElementById(
+                    "allActivities"
+                );
+
+
+            if (
+                !activities ||
+                activities.length === 0
+            ) {
+
+                container.innerHTML = `
+                    <div class="empty-message">
+                        No activity records available yet.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            let html = "";
+
+
+            activities.forEach(
+                function(activity) {
+
+                    const score =
+                        Number(
+                            activity.score || 0
+                        );
+
+
+                    let statusClass =
+                        "status-completed";
+
+                    let statusText =
+                        "Completed";
+
+
+                    if (score < 50) {
+
+                        statusClass =
+                            "status-needs";
+
+                        statusText =
+                            "Needs Attention";
+
+                    }
+
+
+                    html += `
+
+                        <div
+                            style="
+                                display:flex;
+                                justify-content:space-between;
+                                align-items:center;
+                                padding:15px;
+                                border-bottom:1px solid #edf0f3;
+                            "
+                        >
+
+                            <div>
+
+                                <strong
+                                    style="
+                                        color:#173f67;
+                                        font-size:14px;
+                                    "
+                                >
+                                    ${
+                                        activity.title
+                                        ||
+                                        "Untitled Activity"
+                                    }
+                                </strong>
+
+                                <p
+                                    style="
+                                        margin-top:5px;
+                                        color:#8793a2;
+                                        font-size:11px;
+                                    "
+                                >
+                                    ${
+                                        activity.subject
+                                        ||
+                                        "General"
+                                    }
+                                </p>
+
+                            </div>
+
+
+                            <div
+                                style="
+                                    display:flex;
+                                    align-items:center;
+                                    gap:20px;
+                                "
+                            >
+
+                                <span
+                                    class="score ${
+                                        score < 50
+                                        ? "score-low"
+                                        : ""
+                                    }"
+                                >
+                                    ${score}%
+                                </span>
+
+
+                                <span
+                                    class="status ${
+                                        statusClass
+                                    }"
+                                >
+                                    ${statusText}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+            container.innerHTML =
+                html;
+
+        }
+
+
+
+        /*
+         * LOAD SUMMARY
+         */
+
+        loadPastActivitySummary();
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FairLock - Settings</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+        ========================================= */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f7fb;
+
+            color: #26354a;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 235px;
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #102c4c,
+                    #173f67
+                );
+
+            padding: 30px 18px;
+
+            box-shadow:
+                5px 0 25px rgba(0, 0, 0, 0.08);
+
+            z-index: 10;
+
+        }
+
+
+        .sidebar-logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 40px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .sidebar-logo::after {
+
+            content:
+                "Smart Digital Classroom";
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #b9cce0;
+
+            font-size: 9px;
+
+            font-weight: normal;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .nav-button {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            margin-bottom: 10px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: transparent;
+
+            color: #dce8f4;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .nav-button:hover {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            transform:
+                translateX(3px);
+
+        }
+
+
+        .nav-button.active {
+
+            background: white;
+
+            color: #173f67;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+
+            margin-left: 235px;
+
+            min-height: 100vh;
+
+            padding: 35px 45px;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        header h1 {
+
+            font-size: 30px;
+
+            color: #173f67;
+
+        }
+
+
+        header p {
+
+            margin-top: 6px;
+
+            color: #7a8797;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           CARD
+        ========================================= */
+
+        .dashboard-card {
+
+            background: white;
+
+            border-radius: 17px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            border:
+                1px solid #e4eaf1;
+
+            box-shadow:
+                0 8px 25px
+                rgba(36, 57, 80, 0.06);
+
+        }
+
+
+        .dashboard-card h2 {
+
+            color: #173f67;
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .dashboard-card > p {
+
+            color: #7b8796;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================================
+           STUDENT INFORMATION
+        ========================================= */
+
+        .student-info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+
+            margin-top: 22px;
+
+        }
+
+
+        .info-box {
+
+            background: #f7f9fc;
+
+            border:
+                1px solid #e6ebf1;
+
+            border-radius: 12px;
+
+            padding: 17px;
+
+        }
+
+
+        .info-label {
+
+            display: block;
+
+            color: #8793a2;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .info-value {
+
+            color: #173f67;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =========================================
+           TEACHER SECTION
+        ========================================= */
+
+        .teacher-form {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr auto;
+
+            gap: 12px;
+
+            margin-top: 22px;
+
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 45px;
+
+            padding: 0 13px;
+
+            border:
+                1px solid #dce4ec;
+
+            border-radius: 9px;
+
+            background: #f9fbfd;
+
+            color: #26354a;
+
+            font-size: 13px;
+
+            outline: none;
+
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #28618f;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(40, 97, 143, 0.08);
+
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .main-button {
+
+            min-height: 45px;
+
+            padding:
+                0 20px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                #173f67;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .main-button:hover {
+
+            background:
+                #28618f;
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        /* =========================================
+           TEACHER LIST
+        ========================================= */
+
+        #teacherList {
+
+            margin-top: 20px;
+
+        }
+
+
+        .teacher-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px;
+
+            background: #f8fafc;
+
+            border:
+                1px solid #e7edf2;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .teacher-name {
+
+            color: #173f67;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        .teacher-subject {
+
+            margin-top: 4px;
+
+            color: #8793a2;
+
+            font-size: 11px;
+
+        }
+
+
+        .remove-button {
+
+            border: none;
+
+            background: #ffe9ec;
+
+            color: #c94d60;
+
+            padding: 7px 10px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+        }
+
+
+        .remove-button:hover {
+
+            background: #ffdce1;
+
+        }
+
+
+        /* =========================================
+           STUDENTS SECTION
+        ========================================= */
+
+        #sectionStudents {
+
+            margin-top: 20px;
+
+        }
+
+
+        .student-item {
+
+            padding: 15px;
+
+            border-bottom:
+                1px solid #edf0f3;
+
+        }
+
+
+        .student-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .student-item strong {
+
+            color: #173f67;
+
+            font-size: 13px;
+
+        }
+
+
+        .student-item span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: #8793a2;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           EMPTY MESSAGE
+        ========================================= */
+
+        .empty-message {
+
+            padding: 30px;
+
+            text-align: center;
+
+            color: #8b96a5;
+
+            background: #f8fafc;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           DEVELOPER QUOTE
+        ========================================= */
+
+        .developer-quote {
+
+            margin-top: 35px;
+
+            padding: 25px 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #173f67,
+                    #28618f
+                );
+
+            border-radius: 17px;
+
+            color: white;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 25px
+                rgba(23, 63, 103, 0.15);
+
+        }
+
+
+        .developer-quote .quote {
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            font-style: italic;
+
+            color: #edf5fc;
+
+        }
+
+
+        .developer-quote .developer {
+
+            margin-top: 14px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            color: #cbdceb;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+
+                width: 190px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 190px;
+
+                padding: 30px;
+
+            }
+
+
+            .teacher-form {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                padding: 18px;
+
+            }
+
+
+            .sidebar-logo {
+
+                margin-bottom: 20px;
+
+            }
+
+
+            .nav-button {
+
+                display: inline-block;
+
+                width: auto;
+
+                margin-right: 5px;
+
+                margin-bottom: 5px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 20px;
+
+            }
+
+
+            header h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .student-info-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+            FairLock
+        </div>
+
+
+        <button
+            onclick="location.href='dashboard.html'"
+            class="nav-button"
+        >
+            🏠 Dashboard
+        </button>
+
+
+        <button
+            onclick="location.href='assessment.html'"
+            class="nav-button"
+        >
+            📝 Assessment To Do
+        </button>
+
+
+        <button
+            onclick="location.href='quotas.html'"
+            class="nav-button"
+        >
+            🎯 Quotas To Achieve
+        </button>
+
+
+        <button
+            onclick="location.href='pastactivities.html'"
+            class="nav-button"
+        >
+            📚 Past Activities
+        </button>
+
+
+        <button
+            onclick="location.href='profile.html'"
+            class="nav-button"
+        >
+            👤 Profile
+        </button>
+
+
+        <button
+            onclick="location.href='settings.html'"
+            class="nav-button active"
+        >
+            ⚙ Settings
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <div class="main-content">
+
+
+        <header>
+
+            <h1>
+                Settings
+            </h1>
+
+            <p>
+                Manage your FairLock student information and classroom settings.
+            </p>
+
+        </header>
+
+
+
+        <!-- =========================================
+             STUDENT INFORMATION
+        ========================================= -->
+
+        <div class="dashboard-card">
+
+
+            <h2>
+                👤 Student Information
+            </h2>
+
+
+            <p>
+                Your student information is automatically connected
+                to the information you entered during enrollment.
+            </p>
+
+
+            <div class="student-info-grid">
+
+
+                <!-- NAME -->
+
+                <div class="info-box">
+
+                    <span class="info-label">
+                        Full Name
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="settingsName"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <!-- SCHOOL -->
+
+                <div class="info-box">
+
+                    <span class="info-label">
+                        School
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="settingsSchool"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <!-- GRADE -->
+
+                <div class="info-box">
+
+                    <span class="info-label">
+                        Grade
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="settingsGrade"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <!-- SECTION -->
+
+                <div class="info-box">
+
+                    <span class="info-label">
+                        Section
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="settingsSection"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <!-- LRN -->
+
+                <div class="info-box">
+
+                    <span class="info-label">
+                        Learner Reference Number
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="settingsLRN"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             TEACHERS
+        ========================================= -->
+
+        <div class="dashboard-card">
+
+
+            <h2>
+                👩‍🏫 Teachers
+            </h2>
+
+
+            <p>
+                Add teachers assigned to your section.
+            </p>
+
+
+            <div class="teacher-form">
+
+
+                <input
+                    id="teacherName"
+                    type="text"
+                    placeholder="Teacher name"
+                >
+
+
+                <select id="teacherSubject">
+
+                    <option>
+                        Mathematics
+                    </option>
+
+                    <option>
+                        Science
+                    </option>
+
+                    <option>
+                        English
+                    </option>
+
+                    <option>
+                        Filipino
+                    </option>
+
+                    <option>
+                        Araling Panlipunan
+                    </option>
+
+                    <option>
+                        TLE / ICT
+                    </option>
+
+                    <option>
+                        Research
+                    </option>
+
+                    <option>
+                        ESP
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="main-button"
+                    onclick="addTeacher()"
+                >
+                    + Add Teacher
+                </button>
+
+
+            </div>
+
+
+            <div id="teacherList">
+
+                <div class="empty-message">
+                    No teachers added yet.
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             STUDENTS IN SECTION
+        ========================================= -->
+
+        <div class="dashboard-card">
+
+
+            <h2>
+                👥 Students in This Section
+            </h2>
+
+
+            <p>
+                Students enrolled under the same school,
+                grade, and section can appear here.
+            </p>
+
+
+            <div id="sectionStudents">
+
+                <div class="empty-message">
+                    No students recorded yet.
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             DEVELOPER MOTIVATIONAL QUOTE
+        ========================================= -->
+
+        <div class="developer-quote">
+
+
+            <div class="quote">
+
+                “Every lesson learned today is
+                another step toward the future
+                you dream of. Stay focused,
+                keep learning, and never stop
+                believing in what you can achieve.”
+
+            </div>
+
+
+            <div class="developer">
+
+                — Dymmples Gwynn A. Gomez
+                <br>
+                Developer of FairLock
+                <br>
+                Grade 9 STE • Tacurong National High School
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        /*
+         * SCHOOL NAME CONVERTER
+         *
+         * This makes sure that values such as
+         * "school4" are displayed as the
+         * actual school name.
+         */
+
+        const schoolNames = {
+
+            school1:
+                "Tacurong National High School",
+
+            school2:
+                "Tacurong Pilot Elementary School",
+
+            school3:
+                "Adventist Elementary School of Tacurong City Inc.",
+
+            school4:
+                "Upper Katungal National High School",
+
+            school5:
+                "San Antonio Elementary School",
+
+            school6:
+                "San Emmanuel National High School",
+
+            school7:
+                "Apolinario S. Bernardo National High School",
+
+            school8:
+                "Notre Dame of Tacurong College",
+
+            school9:
+                "St. John Early Learning Center",
+
+            school10:
+                "South Central Mindanao College of Science and Technology",
+
+            school11:
+                "Southern Mindanao Institute of Technology",
+
+            school12:
+                "Notre Dame–Siena College of Tacurong",
+
+            school13:
+                "Good Shepherd's Vision for Excellent Education",
+
+            school14:
+                "VMC Asian College Foundation, Inc.",
+
+            school15:
+                "Siloam ABC Learning Center",
+
+            school16:
+                "Rockfort Preparatory School",
+
+            school17:
+                "Jean Piaget School Inc.",
+
+            school18:
+                "Other School"
+
+        };
+
+
+
+        /*
+         * LOAD STUDENT INFORMATION
+         */
+
+        function loadSettingsStudent() {
+
+            const name =
+                localStorage.getItem(
+                    "studentName"
+                ) || "Student";
+
+
+            const savedSchool =
+                localStorage.getItem(
+                    "school"
+                ) || "";
+
+
+            const grade =
+                localStorage.getItem(
+                    "grade"
+                ) || "—";
+
+
+            const section =
+                localStorage.getItem(
+                    "section"
+                ) || "—";
+
+
+            const lrn =
+                localStorage.getItem(
+                    "lrn"
+                ) || "—";
+
+
+            /*
+             * Convert school1/school4/etc.
+             * to the actual school name.
+             */
+
+            const school =
+                schoolNames[savedSchool]
+                || savedSchool
+                || "—";
+
+
+            document.getElementById(
+                "settingsName"
+            ).textContent =
+                name;
+
+
+            document.getElementById(
+                "settingsSchool"
+            ).textContent =
+                school;
+
+
+            document.getElementById(
+                "settingsGrade"
+            ).textContent =
+                grade;
+
+
+            document.getElementById(
+                "settingsSection"
+            ).textContent =
+                section;
+
+
+            document.getElementById(
+                "settingsLRN"
+            ).textContent =
+                lrn;
+
+        }
+
+
+
+        /*
+         * TEACHER MANAGEMENT
+         */
+
+        function addTeacher() {
+
+            const nameInput =
+                document.getElementById(
+                    "teacherName"
+                );
+
+
+            const subjectSelect =
+                document.getElementById(
+                    "teacherSubject"
+                );
+
+
+            const teacherName =
+                nameInput.value.trim();
+
+
+            const teacherSubject =
+                subjectSelect.value;
+
+
+            if (teacherName === "") {
+
+                alert(
+                    "Please enter the teacher's name."
+                );
+
+                return;
+
+            }
+
+
+            const teachers =
+                JSON.parse(
+                    localStorage.getItem(
+                        "teachers"
+                    )
+                ) || [];
+
+
+            teachers.push({
+
+                name:
+                    teacherName,
+
+                subject:
+                    teacherSubject
+
+            });
+
+
+            localStorage.setItem(
+                "teachers",
+                JSON.stringify(
+                    teachers
+                )
+            );
+
+
+            nameInput.value = "";
+
+
+            displayTeachers();
+
+        }
+
+
+
+        /*
+         * DISPLAY TEACHERS
+         */
+
+        function displayTeachers() {
+
+            const container =
+                document.getElementById(
+                    "teacherList"
+                );
+
+
+            const teachers =
+                JSON.parse(
+                    localStorage.getItem(
+                        "teachers"
+                    )
+                ) || [];
+
+
+            if (
+                teachers.length === 0
+            ) {
+
+                container.innerHTML = `
+
+                    <div class="empty-message">
+                        No teachers added yet.
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            let html = "";
+
+
+            teachers.forEach(
+                function(
+                    teacher,
+                    index
+                ) {
+
+                    html += `
+
+                        <div class="teacher-item">
+
+                            <div>
+
+                                <div class="teacher-name">
+                                    👩‍🏫
+                                    ${teacher.name}
+                                </div>
+
+                                <div class="teacher-subject">
+                                    ${teacher.subject}
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                class="remove-button"
+                                onclick="removeTeacher(${index})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+            container.innerHTML =
+                html;
+
+        }
+
+
+
+        /*
+         * REMOVE TEACHER
+         */
+
+        function removeTeacher(index) {
+
+            const teachers =
+                JSON.parse(
+                    localStorage.getItem(
+                        "teachers"
+                    )
+                ) || [];
+
+
+            teachers.splice(
+                index,
+                1
+            );
+
+
+            localStorage.setItem(
+                "teachers",
+                JSON.stringify(
+                    teachers
+                )
+            );
+
+
+            displayTeachers();
+
+        }
+
+
+
+        /*
+         * DISPLAY STUDENTS
+         *
+         * This uses the currently enrolled
+         * student's school, grade and section.
+         */
+
+        function displayStudents() {
+
+            const container =
+                document.getElementById(
+                    "sectionStudents"
+                );
+
+
+            const name =
+                localStorage.getItem(
+                    "studentName"
+                );
+
+
+            const school =
+                localStorage.getItem(
+                    "school"
+                );
+
+
+            const grade =
+                localStorage.getItem(
+                    "grade"
+                );
+
+
+            const section =
+                localStorage.getItem(
+                    "section"
+                );
+
+
+            if (!name) {
+
+                container.innerHTML = `
+
+                    <div class="empty-message">
+                        No student information available.
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            const actualSchool =
+                schoolNames[school]
+                || school
+                || "—";
+
+
+            container.innerHTML = `
+
+                <div class="student-item">
+
+                    <strong>
+                        👤 ${name}
+                    </strong>
+
+                    <span>
+                        ${actualSchool}
+                        • ${grade}
+                        • Section ${section}
+                    </span>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /*
+         * INITIALIZE PAGE
+         */
+
+        loadSettingsStudent();
+
+        displayTeachers();
+
+        displayStudents();
+
+    </script>
+
+
+</body>
+
+</html>

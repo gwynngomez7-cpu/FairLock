@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>FairLock - Teacher Dashboard</title>
+
+
+<style>
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #26354a;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 245px;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #102c4c,
+            #173f67
+        );
+
+    padding: 30px 18px;
+
+    box-shadow:
+        5px 0 25px rgba(0,0,0,0.08);
+
+    z-index: 20;
+}
+
+
+.sidebar-logo {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    margin-bottom: 7px;
+
+    letter-spacing: 1px;
+}
+
+
+.sidebar-subtitle {
+
+    color: #b9cce0;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    margin-bottom: 38px;
+
+    letter-spacing: .4px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav-button {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    margin-bottom: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #dce8f4;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+.nav-button:hover {
+
+    background:
+        rgba(255,255,255,.10);
+
+    transform:
+        translateX(3px);
+}
+
+
+.nav-button.active {
+
+    background: white;
+
+    color: #173f67;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,.12);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+
+    margin-left: 245px;
+
+    min-height: 100vh;
+
+    padding: 35px 45px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+
+header h1 {
+
+    color: #173f67;
+
+    font-size: 30px;
+}
+
+
+.header-description {
+
+    color: #7a8797;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+.header-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 14px;
+
+    color: #173f67;
+}
+
+
+.teacher-avatar {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 50%;
+
+    background: #e3edf6;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+
+/* =========================================
+   CLASS INFORMATION
+========================================= */
+
+.class-info {
+
+    background:
+        linear-gradient(
+            135deg,
+            #173f67,
+            #28618f
+        );
+
+    color: white;
+
+    border-radius: 18px;
+
+    padding: 28px 32px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(23,63,103,.15);
+}
+
+
+.class-info h2 {
+
+    font-size: 22px;
+
+    margin-bottom: 12px;
+}
+
+
+.class-info p {
+
+    color: #e5eef7;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+.class-info strong {
+
+    color: white;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.stat-card {
+
+    background: white;
+
+    border:
+        1px solid #e5eaf0;
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 6px 18px
+        rgba(35,50,70,.05);
+}
+
+
+.stat-icon {
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+
+.stat-number {
+
+    color: #173f67;
+
+    font-size: 28px;
+
+    font-weight: bold;
+}
+
+
+.stat-label {
+
+    color: #7b8796;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.dashboard-card {
+
+    background: white;
+
+    border-radius: 17px;
+
+    padding: 28px;
+
+    margin-bottom: 25px;
+
+    border:
+        1px solid #e4eaf1;
+
+    box-shadow:
+        0 8px 25px
+        rgba(36,57,80,.06);
+}
+
+
+.dashboard-card h2 {
+
+    color: #173f67;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+}
+
+
+.card-description {
+
+    color: #7b8796;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   DEVICE CONTROL
+========================================= */
+
+.control-box {
+
+    border:
+        2px solid #e5eaf0;
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    margin-top: 20px;
+}
+
+
+.status-box {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    background: #f5f8fb;
+
+    border-radius: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+.status-dot {
+
+    width: 13px;
+
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #38a169;
+}
+
+
+.status-dot.locked {
+
+    background: #d9535f;
+}
+
+
+.status-title {
+
+    color: #173f67;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.status-description {
+
+    color: #7b8796;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+}
+
+
+.control-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+}
+
+
+.lock-button,
+.unlock-button {
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.lock-button {
+
+    background: #173f67;
+
+    color: white;
+}
+
+
+.lock-button:hover {
+
+    background: #102c4c;
+
+    transform:
+        translateY(-2px);
+}
+
+
+.unlock-button {
+
+    background: #e7f7ef;
+
+    color: #32865b;
+}
+
+
+.unlock-button:hover {
+
+    background: #d5f0e5;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================
+   STUDENT LIST
+========================================= */
+
+.student-list {
+
+    margin-top: 20px;
+}
+
+
+.student-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px;
+
+    border-bottom:
+        1px solid #edf0f3;
+}
+
+
+.student-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.student-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+
+.student-avatar {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #e5eef7;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #173f67;
+
+    font-weight: bold;
+}
+
+
+.student-name {
+
+    color: #173f67;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.student-lrn {
+
+    color: #8a96a5;
+
+    font-size: 10px;
+
+    margin-top: 3px;
+}
+
+
+.student-status {
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+
+.student-status.locked {
+
+    background: #ffe9ec;
+
+    color: #c94d60;
+}
+
+
+.student-status.unlocked {
+
+    background: #e7f7ef;
+
+    color: #32865b;
+}
+
+
+/* =========================================
+   SCHEDULE UPLOAD
+========================================= */
+
+.schedule-upload {
+
+    border:
+        2px dashed #cbd8e5;
+
+    border-radius: 15px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: #f9fbfd;
+
+    margin-top: 20px;
+
+    transition: .2s;
+}
+
+
+.schedule-upload:hover {
+
+    border-color: #173f67;
+
+    background: #f4f8fc;
+}
+
+
+.upload-icon {
+
+    font-size: 40px;
+
+    margin-bottom: 12px;
+}
+
+
+.schedule-upload h3 {
+
+    color: #173f67;
+
+    font-size: 16px;
+
+    margin-bottom: 7px;
+}
+
+
+.schedule-upload p {
+
+    color: #8793a2;
+
+    font-size: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+.upload-button {
+
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background: #173f67;
+
+    color: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.upload-button:hover {
+
+    background: #102c4c;
+}
+
+
+#scheduleUpload {
+
+    display: none;
+}
+
+
+.schedule-preview {
+
+    display: none;
+
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+
+.schedule-preview img {
+
+    max-width: 100%;
+
+    max-height: 500px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid #dce4ec;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,.08);
+}
+
+
+.schedule-name {
+
+    color: #7b8796;
+
+    font-size: 11px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   MANAGEMENT
+========================================= */
+
+.management-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+
+.management-card {
+
+    padding: 22px;
+
+    border:
+        1px solid #e4eaf1;
+
+    border-radius: 15px;
+
+    background: #fbfcfe;
+}
+
+
+.management-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+}
+
+
+.management-card h3 {
+
+    color: #173f67;
+
+    margin-bottom: 7px;
+}
+
+
+.management-card p {
+
+    color: #7b8796;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin-bottom: 16px;
+}
+
+
+.management-button {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #eef4f9;
+
+    color: #173f67;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.management-button:hover {
+
+    background: #dfeaf3;
+}
+
+
+/* =========================================
+   EMPTY
+========================================= */
+
+.empty-message {
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    color: #8b96a5;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.notification {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    max-width: 350px;
+
+    padding: 15px 18px;
+
+    background: #173f67;
+
+    color: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.18);
+
+    font-size: 13px;
+
+    display: none;
+
+    z-index: 100;
+}
+
+
+.notification.show {
+
+    display: block;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width:1100px) {
+
+    .stats-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+}
+
+
+@media (max-width:750px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 20px;
+    }
+
+
+    .sidebar-logo {
+
+        margin-bottom: 5px;
+    }
+
+
+    .nav-button {
+
+        display: inline-block;
+
+        width: auto;
+
+        margin-right: 5px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 20px;
+    }
+
+
+    header {
+
+        align-items: flex-start;
+
+    }
+
+
+    .stats-grid,
+    .management-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .control-buttons {
+
+        grid-template-columns:
+            1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        FairLock
+    </div>
+
+    <div class="sidebar-subtitle">
+        Teacher Control Panel
+    </div>
+
+
+    <button
+        class="nav-button active"
+        onclick="location.href='teacher-dashboard.html'"
+    >
+        🏠 Dashboard
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-schedule.html'"
+    >
+        🗓 Class Schedule
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-assessment.html'"
+    >
+        📝 Assessment
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-participation.html'"
+    >
+        📊 Participation
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-settings.html'"
+    >
+        ⚙ Settings
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<div class="main-content">
+
+
+<header>
+
+    <div>
+
+        <h1>
+            Teacher Dashboard
+        </h1>
+
+        <p class="header-description">
+            Manage your FairLock classroom.
+        </p>
+
+    </div>
+
+
+    <div class="header-profile">
+
+        <div class="teacher-avatar">
+            👩‍🏫
+        </div>
+
+        <strong id="teacherName">
+            Teacher
+        </strong>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     CLASS INFORMATION
+========================================= -->
+
+<div class="class-info">
+
+    <h2>
+        🏫 Your Classroom
+    </h2>
+
+    <p>
+        School:
+        <strong id="schoolName">
+            No school selected
+        </strong>
+    </p>
+
+    <p>
+        Section:
+        <strong id="sectionName">
+            No section selected
+        </strong>
+    </p>
+
+</div>
+
+
+
+<!-- =========================================
+     STATISTICS
+========================================= -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            👥
+        </div>
+
+        <div
+            class="stat-number"
+            id="studentCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Enrolled Students
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🔒
+        </div>
+
+        <div
+            class="stat-number"
+            id="lockedCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Students Locked
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🗓
+        </div>
+
+        <div
+            class="stat-number"
+            id="scheduleStatus"
+        >
+            —
+        </div>
+
+        <div class="stat-label">
+            Class Schedule
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📝
+        </div>
+
+        <div
+            class="stat-number"
+            id="assessmentCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Assessments
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     DEVICE REGULATION
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        📱 Student Device Regulation
+    </h2>
+
+    <p class="card-description">
+
+        Teacher-controlled FairLock device
+        regulation for students enrolled in
+        this school and section.
+
+    </p>
+
+
+    <div class="control-box">
+
+
+        <div class="status-box">
+
+            <div
+                id="statusDot"
+                class="status-dot"
+            ></div>
+
+
+            <div>
+
+                <div class="status-title">
+                    Classroom Device Status
+                </div>
+
+                <div
+                    id="classroomStatus"
+                    class="status-description"
+                >
+                    UNLOCKED
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="control-buttons">
+
+
+            <button
+                class="lock-button"
+                onclick="lockAllStudents()"
+            >
+                🔒 LOCK ALL STUDENTS
+            </button>
+
+
+            <button
+                class="unlock-button"
+                onclick="unlockAllStudents()"
+            >
+                🔓 UNLOCK ALL STUDENTS
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     STUDENTS
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        👥 Enrolled Students
+    </h2>
+
+    <p class="card-description">
+
+        Students enrolled in the same
+        school and section as this teacher.
+
+    </p>
+
+
+    <div
+        id="studentList"
+        class="student-list"
+    ></div>
+
+</div>
+
+
+
+<!-- =========================================
+     CLASS SCHEDULE UPLOAD
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        🗓 Class Schedule
+    </h2>
+
+    <p class="card-description">
+
+        Upload a picture of your section's
+        class schedule. This schedule will
+        be saved for this classroom.
+
+    </p>
+
+
+    <div class="schedule-upload">
+
+        <div class="upload-icon">
+            🖼️
+        </div>
+
+
+        <h3>
+            Upload Class Schedule Picture
+        </h3>
+
+
+        <p>
+            Choose a clear picture of the
+            complete class schedule.
+        </p>
+
+
+        <label
+            for="scheduleUpload"
+            class="upload-button"
+        >
+            📷 Upload Schedule Picture
+        </label>
+
+
+        <input
+            type="file"
+            id="scheduleUpload"
+            accept="image/*"
+        >
+
+
+        <div
+            id="schedulePreview"
+            class="schedule-preview"
+        >
+
+            <img
+                id="scheduleImage"
+                src=""
+                alt="Class Schedule"
+            >
+
+            <div
+                id="scheduleFileName"
+                class="schedule-name"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     QUICK ACCESS
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        ⚙ Quick Access
+    </h2>
+
+    <p class="card-description">
+        Access other teacher tools.
+    </p>
+
+
+    <div class="management-grid">
+
+
+        <div class="management-card">
+
+            <div class="management-icon">
+                📝
+            </div>
+
+            <h3>
+                Assessments
+            </h3>
+
+            <p>
+                Create and manage assessments
+                for your students.
+            </p>
+
+            <button
+                class="management-button"
+                onclick="location.href='teacher-assessment.html'"
+            >
+                OPEN ASSESSMENTS
+            </button>
+
+        </div>
+
+
+
+        <div class="management-card">
+
+            <div class="management-icon">
+                📊
+            </div>
+
+            <h3>
+                Participation
+            </h3>
+
+            <p>
+                View student participation
+                records and engagement.
+            </p>
+
+            <button
+                class="management-button"
+                onclick="location.href='teacher-participation.html'"
+            >
+                VIEW PARTICIPATION
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- =========================================
+     NOTIFICATION
+========================================= -->
+
+<div
+    id="notification"
+    class="notification"
+></div>
+
+
+
+<script>
+
+/* =========================================
+   LOAD TEACHER INFORMATION
+========================================= */
+
+function loadTeacherInformation() {
+
+    const teacherName =
+        localStorage.getItem(
+            "teacherName"
+        ) || "Teacher";
+
+
+    const school =
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+        ||
+        localStorage.getItem(
+            "teacherSchool"
+        )
+        ||
+        "No school selected";
+
+
+    const section =
+        localStorage.getItem(
+            "teacherSection"
+        )
+        ||
+        "No section selected";
+
+
+    document.getElementById(
+        "teacherName"
+    ).textContent =
+        teacherName;
+
+
+    document.getElementById(
+        "schoolName"
+    ).textContent =
+        school;
+
+
+    document.getElementById(
+        "sectionName"
+    ).textContent =
+        section;
+
+}
+
+
+/* =========================================
+   GET ENROLLED STUDENTS
+========================================= */
+
+function getStudents() {
+
+    const students =
+        JSON.parse(
+            localStorage.getItem(
+                "students"
+            )
+        ) || [];
+
+
+    const school =
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+        ||
+        localStorage.getItem(
+            "teacherSchool"
+        )
+        ||
+        "";
+
+
+    const section =
+        localStorage.getItem(
+            "teacherSection"
+        )
+        ||
+        "";
+
+
+    return students.filter(
+        function(student) {
+
+            const studentSchool =
+                student.school
+                ||
+                student.schoolName
+                ||
+                "";
+
+
+            const studentSection =
+                student.section
+                ||
+                "";
+
+
+            return (
+
+                studentSchool
+                    .toLowerCase()
+                    ===
+                school
+                    .toLowerCase()
+
+                &&
+
+                studentSection
+                    .toLowerCase()
+                    ===
+                section
+                    .toLowerCase()
+
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   DISPLAY STUDENTS
+========================================= */
+
+function displayStudents() {
+
+    const students =
+        getStudents();
+
+
+    const container =
+        document.getElementById(
+            "studentList"
+        );
+
+
+    document.getElementById(
+        "studentCount"
+    ).textContent =
+        students.length;
+
+
+    if (
+        students.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty-message">
+
+                No students are currently
+                enrolled in this school
+                and section.
+
+            </div>
+
+        `;
+
+        updateLockedCount();
+
+        return;
+
+    }
+
+
+    const classroomLocked =
+        localStorage.getItem(
+            "fairlockClassroomStatus"
+        ) === "locked";
+
+
+    let html = "";
+
+
+    students.forEach(
+        function(student) {
+
+            const name =
+                student.name
+                ||
+                student.studentName
+                ||
+                "Student";
+
+
+            const lrn =
+                student.lrn
+                ||
+                "No LRN";
+
+
+            const initial =
+                name
+                    .charAt(0)
+                    .toUpperCase();
+
+
+            html += `
+
+                <div class="student-row">
+
+
+                    <div class="student-left">
+
+
+                        <div class="student-avatar">
+                            ${initial}
+                        </div>
+
+
+                        <div>
+
+                            <div class="student-name">
+                                ${name}
+                            </div>
+
+
+                            <div class="student-lrn">
+                                LRN: ${lrn}
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <span
+                        class="
+                            student-status
+                            ${
+                                classroomLocked
+                                ? "locked"
+                                : "unlocked"
+                            }
+                        "
+                    >
+
+                        ${
+                            classroomLocked
+                            ? "LOCKED"
+                            : "UNLOCKED"
+                        }
+
+                    </span>
+
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    container.innerHTML =
+        html;
+
+
+    updateLockedCount();
+
+}
+
+
+/* =========================================
+   LOCK STUDENTS
+========================================= */
+
+function lockAllStudents() {
+
+    const students =
+        getStudents();
+
+
+    if (
+        students.length === 0
+    ) {
+
+        showNotification(
+            "No enrolled students were found in this section."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "fairlockClassroomStatus",
+        "locked"
+    );
+
+
+    localStorage.setItem(
+        "fairlockLastCommand",
+        "lock"
+    );
+
+
+    localStorage.setItem(
+        "fairlockCommandTime",
+        new Date().toISOString()
+    );
+
+
+    updateClassroomStatus();
+
+    displayStudents();
+
+
+    showNotification(
+        "LOCK command sent to all enrolled students."
+    );
+
+}
+
+
+/* =========================================
+   UNLOCK STUDENTS
+========================================= */
+
+function unlockAllStudents() {
+
+    const students =
+        getStudents();
+
+
+    if (
+        students.length === 0
+    ) {
+
+        showNotification(
+            "No enrolled students were found in this section."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "fairlockClassroomStatus",
+        "unlocked"
+    );
+
+
+    localStorage.setItem(
+        "fairlockLastCommand",
+        "unlock"
+    );
+
+
+    localStorage.setItem(
+        "fairlockCommandTime",
+        new Date().toISOString()
+    );
+
+
+    updateClassroomStatus();
+
+    displayStudents();
+
+
+    showNotification(
+        "UNLOCK command sent to all enrolled students."
+    );
+
+}
+
+
+/* =========================================
+   CLASSROOM STATUS
+========================================= */
+
+function updateClassroomStatus() {
+
+    const status =
+        localStorage.getItem(
+            "fairlockClassroomStatus"
+        )
+        ||
+        "unlocked";
+
+
+    const text =
+        document.getElementById(
+            "classroomStatus"
+        );
+
+
+    const dot =
+        document.getElementById(
+            "statusDot"
+        );
+
+
+    if (
+        status === "locked"
+    ) {
+
+        text.textContent =
+            "LOCKED — Student devices are under teacher control.";
+
+
+        dot.classList.add(
+            "locked"
+        );
+
+    }
+
+    else {
+
+        text.textContent =
+            "UNLOCKED — Student devices are available.";
+
+
+        dot.classList.remove(
+            "locked"
+        );
+
+    }
+
+
+    updateLockedCount();
+
+}
+
+
+/* =========================================
+   LOCKED COUNT
+========================================= */
+
+function updateLockedCount() {
+
+    const students =
+        getStudents();
+
+
+    const locked =
+        localStorage.getItem(
+            "fairlockClassroomStatus"
+        ) === "locked";
+
+
+    document.getElementById(
+        "lockedCount"
+    ).textContent =
+        locked
+        ? students.length
+        : 0;
+
+}
+
+
+/* =========================================
+   SCHEDULE UPLOAD
+========================================= */
+
+document
+.getElementById(
+    "scheduleUpload"
+)
+.addEventListener(
+    "change",
+    function() {
+
+        const file =
+            this.files[0];
+
+
+        if (!file) {
+
+            return;
+
+        }
+
+
+        if (
+            !file.type.startsWith(
+                "image/"
+            )
+        ) {
+
+            showNotification(
+                "Please upload an image file."
+            );
+
+            return;
+
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event) {
+
+                /*
+                 * Save uploaded schedule
+                 * picture for this browser.
+                 */
+
+                localStorage.setItem(
+                    "fairlockClassSchedule",
+                    event.target.result
+                );
+
+
+                localStorage.setItem(
+                    "fairlockScheduleFileName",
+                    file.name
+                );
+
+
+                displaySchedule(
+                    event.target.result,
+                    file.name
+                );
+
+
+                showNotification(
+                    "Class schedule picture uploaded successfully."
+                );
+
+            };
+
+
+        reader.readAsDataURL(
+            file
+        );
+
+    }
+);
+
+
+/* =========================================
+   DISPLAY SAVED SCHEDULE
+========================================= */
+
+function displaySchedule(
+    image,
+    fileName
+) {
+
+    const preview =
+        document.getElementById(
+            "schedulePreview"
+        );
+
+
+    const imageElement =
+        document.getElementById(
+            "scheduleImage"
+        );
+
+
+    const nameElement =
+        document.getElementById(
+            "scheduleFileName"
+        );
+
+
+    imageElement.src =
+        image;
+
+
+    nameElement.textContent =
+        fileName;
+
+
+    preview.style.display =
+        "block";
+
+
+    document.getElementById(
+        "scheduleStatus"
+    ).textContent =
+        "Uploaded";
+
+}
+
+
+/* =========================================
+   LOAD SAVED SCHEDULE
+========================================= */
+
+function loadSavedSchedule() {
+
+    const image =
+        localStorage.getItem(
+            "fairlockClassSchedule"
+        );
+
+
+    const fileName =
+        localStorage.getItem(
+            "fairlockScheduleFileName"
+        );
+
+
+    if (
+        image
+    ) {
+
+        displaySchedule(
+            image,
+            fileName || "Class Schedule"
+        );
+
+    }
+
+    else {
+
+        document.getElementById(
+            "scheduleStatus"
+        ).textContent =
+            "Not Set";
+
+    }
+
+}
+
+
+/* =========================================
+   ASSESSMENT COUNT
+========================================= */
+
+function loadAssessmentCount() {
+
+    const assessments =
+        JSON.parse(
+            localStorage.getItem(
+                "teacherAssessments"
+            )
+        ) || [];
+
+
+    document.getElementById(
+        "assessmentCount"
+    ).textContent =
+        assessments.length;
+
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+function showNotification(
+    message
+) {
+
+    const notification =
+        document.getElementById(
+            "notification"
+        );
+
+
+    notification.textContent =
+        message;
+
+
+    notification.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            notification.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
+
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+loadTeacherInformation();
+
+displayStudents();
+
+updateClassroomStatus();
+
+loadSavedSchedule();
+
+loadAssessmentCount();
+
+
+/*
+ * Refresh classroom information.
+ */
+
+setInterval(
+    function() {
+
+        displayStudents();
+
+        updateClassroomStatus();
+
+    },
+    1000
+);
+
+</script>
+
+
+</body>
+
+</html>

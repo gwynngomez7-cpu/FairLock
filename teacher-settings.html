@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Teacher Settings</title>
+
+<style>
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #26354a;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 245px;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #102c4c,
+            #173f67
+        );
+
+    padding: 30px 18px;
+
+    box-shadow:
+        5px 0 25px rgba(0,0,0,.08);
+
+    z-index: 10;
+}
+
+
+.sidebar-logo {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    margin-bottom: 7px;
+
+    letter-spacing: 1px;
+}
+
+
+.sidebar-subtitle {
+
+    color: #b9cce0;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    margin-bottom: 38px;
+
+    letter-spacing: .4px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav-button {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    margin-bottom: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #dce8f4;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+.nav-button:hover {
+
+    background:
+        rgba(255,255,255,.10);
+
+    transform:
+        translateX(3px);
+}
+
+
+.nav-button.active {
+
+    background: white;
+
+    color: #173f67;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.12);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+
+    margin-left: 245px;
+
+    min-height: 100vh;
+
+    padding: 35px 45px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+
+    margin-bottom: 30px;
+}
+
+
+header h1 {
+
+    color: #173f67;
+
+    font-size: 30px;
+}
+
+
+.header-description {
+
+    color: #7a8797;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   CLASS INFORMATION
+========================================= */
+
+.class-info {
+
+    background:
+        linear-gradient(
+            135deg,
+            #173f67,
+            #28618f
+        );
+
+    color: white;
+
+    border-radius: 18px;
+
+    padding: 25px 30px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(23,63,103,.15);
+}
+
+
+.class-info h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+
+.class-info p {
+
+    color: #e5eef7;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.dashboard-card {
+
+    background: white;
+
+    border-radius: 17px;
+
+    padding: 28px;
+
+    margin-bottom: 25px;
+
+    border:
+        1px solid #e4eaf1;
+
+    box-shadow:
+        0 8px 25px
+        rgba(36,57,80,.06);
+}
+
+
+.dashboard-card h2 {
+
+    color: #173f67;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+}
+
+
+.card-description {
+
+    color: #7b8796;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   SUBJECT ASSIGNMENT GRID
+========================================= */
+
+.subject-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+
+.subject-card {
+
+    border:
+        1px solid #e1e8ef;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    background: #fbfcfe;
+
+    transition: .2s;
+}
+
+
+.subject-card:hover {
+
+    border-color: #b8cbdc;
+
+    box-shadow:
+        0 5px 15px
+        rgba(30,60,90,.05);
+}
+
+
+.subject-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+
+.subject-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #eef4f9;
+
+    border-radius: 10px;
+
+    font-size: 19px;
+}
+
+
+.subject-name {
+
+    color: #173f67;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.subject-label {
+
+    display: block;
+
+    color: #657587;
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+}
+
+
+.teacher-input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border:
+        1px solid #d7e0e8;
+
+    border-radius: 9px;
+
+    background: white;
+
+    outline: none;
+
+    font-size: 12px;
+
+    color: #26354a;
+
+    transition: .2s;
+}
+
+
+.teacher-input:focus {
+
+    border-color: #173f67;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(23,63,103,.08);
+}
+
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.save-button {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #173f67;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.save-button:hover {
+
+    background: #102c4c;
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================
+   TEACHER LIST
+========================================= */
+
+.teacher-list {
+
+    margin-top: 15px;
+}
+
+
+.teacher-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 17px;
+
+    border-bottom:
+        1px solid #edf0f3;
+}
+
+
+.teacher-row:last-child {
+
+    border-bottom: none;
+}
+
+
+.teacher-details h3 {
+
+    color: #173f67;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+
+.teacher-details p {
+
+    color: #8793a2;
+
+    font-size: 11px;
+}
+
+
+.subject-tag {
+
+    display: inline-block;
+
+    margin-top: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #eef4f9;
+
+    color: #173f67;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.remove-button {
+
+    border: none;
+
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    background: #fff0f1;
+
+    color: #c94d60;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.remove-button:hover {
+
+    background: #ffe1e4;
+}
+
+
+/* =========================================
+   EMPTY MESSAGE
+========================================= */
+
+.empty-message {
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    color: #8b96a5;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.notification {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    max-width: 350px;
+
+    padding: 15px 18px;
+
+    background: #173f67;
+
+    color: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.18);
+
+    font-size: 13px;
+
+    display: none;
+
+    z-index: 100;
+}
+
+
+.notification.show {
+
+    display: block;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .subject-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 20px;
+
+    }
+
+
+    .sidebar-logo {
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .nav-button {
+
+        display: inline-block;
+
+        width: auto;
+
+        margin-right: 5px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 20px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    .teacher-row {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        FairLock
+    </div>
+
+    <div class="sidebar-subtitle">
+        Teacher Control Panel
+    </div>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-dashboard.html'"
+    >
+        🏠 Dashboard
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-schedule.html'"
+    >
+        🗓 Class Schedule
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-assessment.html'"
+    >
+        📝 Assessment
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-participation.html'"
+    >
+        📊 Participation
+    </button>
+
+
+    <button
+        class="nav-button active"
+        onclick="location.href='teacher-settings.html'"
+    >
+        ⚙ Settings
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<div class="main-content">
+
+
+<header>
+
+    <h1>
+        Teacher Settings
+    </h1>
+
+    <p class="header-description">
+        Manage subject teachers and substitute teachers.
+    </p>
+
+</header>
+
+
+
+<!-- =========================================
+     CLASS INFORMATION
+========================================= -->
+
+<div class="class-info">
+
+    <h2>
+        🏫 Current Classroom
+    </h2>
+
+    <p>
+        School:
+        <strong id="schoolName">
+            No school selected
+        </strong>
+    </p>
+
+    <p>
+        Section:
+        <strong id="sectionName">
+            No section selected
+        </strong>
+    </p>
+
+</div>
+
+
+
+<!-- =========================================
+     SUBJECT TEACHERS
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        👩‍🏫 Subject Teachers
+    </h2>
+
+    <p class="card-description">
+
+        Assign the teacher currently handling each
+        subject. You can also enter a substitute teacher
+        when another teacher will handle the class.
+
+    </p>
+
+
+    <div class="subject-grid">
+
+
+        <!-- MATHEMATICS -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🔢
+                </div>
+
+                <div class="subject-name">
+                    Mathematics
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherMathematics"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- SCIENCE -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🔬
+                </div>
+
+                <div class="subject-name">
+                    Science
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherScience"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- ENGLISH -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    📖
+                </div>
+
+                <div class="subject-name">
+                    English
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherEnglish"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- FILIPINO -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🇵🇭
+                </div>
+
+                <div class="subject-name">
+                    Filipino
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherFilipino"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- ARALING PANLIPUNAN -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🌏
+                </div>
+
+                <div class="subject-name">
+                    Araling Panlipunan
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherAralingPanlipunan"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- TLE / ICT -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    💻
+                </div>
+
+                <div class="subject-name">
+                    TLE / ICT
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherTLE"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- RESEARCH -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🧪
+                </div>
+
+                <div class="subject-name">
+                    Research
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherResearch"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- ESP -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    💙
+                </div>
+
+                <div class="subject-name">
+                    ESP
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherESP"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+
+        <!-- MAPEH -->
+
+        <div class="subject-card">
+
+            <div class="subject-header">
+
+                <div class="subject-icon">
+                    🎨
+                </div>
+
+                <div class="subject-name">
+                    MAPEH
+                </div>
+
+            </div>
+
+            <label class="subject-label">
+                Teacher / Substitute Teacher
+            </label>
+
+            <input
+                type="text"
+                id="teacherMAPEH"
+                class="teacher-input"
+                placeholder="Enter teacher name"
+            >
+
+        </div>
+
+
+    </div>
+
+
+    <button
+        class="save-button"
+        onclick="saveSubjectTeachers()"
+    >
+        💾 Save Subject Teachers
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     SAVED TEACHERS
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        📋 Current Subject Assignments
+    </h2>
+
+    <p class="card-description">
+
+        These are the teachers currently assigned
+        to subjects in this school and section.
+
+    </p>
+
+
+    <div
+        id="teacherList"
+        class="teacher-list"
+    ></div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================================
+     NOTIFICATION
+========================================= -->
+
+<div
+    id="notification"
+    class="notification"
+></div>
+
+
+
+<script>
+
+/* =========================================
+   SUBJECT INFORMATION
+========================================= */
+
+const subjects = [
+
+    {
+        name: "Mathematics",
+        id: "teacherMathematics",
+        icon: "🔢"
+    },
+
+    {
+        name: "Science",
+        id: "teacherScience",
+        icon: "🔬"
+    },
+
+    {
+        name: "English",
+        id: "teacherEnglish",
+        icon: "📖"
+    },
+
+    {
+        name: "Filipino",
+        id: "teacherFilipino",
+        icon: "🇵🇭"
+    },
+
+    {
+        name: "Araling Panlipunan",
+        id: "teacherAralingPanlipunan",
+        icon: "🌏"
+    },
+
+    {
+        name: "TLE / ICT",
+        id: "teacherTLE",
+        icon: "💻"
+    },
+
+    {
+        name: "Research",
+        id: "teacherResearch",
+        icon: "🧪"
+    },
+
+    {
+        name: "ESP",
+        id: "teacherESP",
+        icon: "💙"
+    },
+
+    {
+        name: "MAPEH",
+        id: "teacherMAPEH",
+        icon: "🎨"
+    }
+
+];
+
+
+/* =========================================
+   GET SCHOOL
+========================================= */
+
+function getSchool() {
+
+    return (
+
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "teacherSchool"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "school"
+        )
+
+        ||
+
+        "No school selected"
+
+    );
+
+}
+
+
+/* =========================================
+   GET SECTION
+========================================= */
+
+function getSection() {
+
+    return (
+
+        localStorage.getItem(
+            "teacherSection"
+        )
+
+        ||
+
+        localStorage.getItem(
+            "section"
+        )
+
+        ||
+
+        "No section selected"
+
+    );
+
+}
+
+
+/* =========================================
+   CLASS INFORMATION
+========================================= */
+
+function loadClassInformation() {
+
+    document.getElementById(
+        "schoolName"
+    ).textContent =
+        getSchool();
+
+
+    document.getElementById(
+        "sectionName"
+    ).textContent =
+        getSection();
+
+}
+
+
+/* =========================================
+   STORAGE KEY
+========================================= */
+
+function getTeacherStorageKey() {
+
+    return (
+
+        "subjectTeachers_" +
+
+        getSchool() +
+
+        "_" +
+
+        getSection()
+
+    );
+
+}
+
+
+/* =========================================
+   LOAD SAVED TEACHERS
+========================================= */
+
+function loadSubjectTeachers() {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem(
+                getTeacherStorageKey()
+            )
+        ) || {};
+
+
+    subjects.forEach(
+        function(subject) {
+
+            const input =
+                document.getElementById(
+                    subject.id
+                );
+
+
+            if (input) {
+
+                input.value =
+                    saved[
+                        subject.name
+                    ] || "";
+
+            }
+
+        }
+    );
+
+
+    displayTeacherList();
+
+}
+
+
+/* =========================================
+   SAVE TEACHERS
+========================================= */
+
+function saveSubjectTeachers() {
+
+    const data = {};
+
+
+    let hasTeacher = false;
+
+
+    subjects.forEach(
+        function(subject) {
+
+            const input =
+                document.getElementById(
+                    subject.id
+                );
+
+
+            const teacher =
+                input.value.trim();
+
+
+            data[
+                subject.name
+            ] =
+                teacher;
+
+
+            if (teacher) {
+
+                hasTeacher = true;
+
+            }
+
+        }
+    );
+
+
+    if (!hasTeacher) {
+
+        showNotification(
+            "Please enter at least one subject teacher."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+
+        getTeacherStorageKey(),
+
+        JSON.stringify(
+            data
+        )
+
+    );
+
+
+    /*
+     * Also save a general record
+     * that other FairLock teacher pages
+     * can access.
+     */
+
+    localStorage.setItem(
+
+        "currentSubjectTeachers",
+
+        JSON.stringify(
+            data
+        )
+
+    );
+
+
+    displayTeacherList();
+
+
+    showNotification(
+        "Subject teachers saved successfully."
+    );
+
+}
+
+
+/* =========================================
+   DISPLAY TEACHER LIST
+========================================= */
+
+function displayTeacherList() {
+
+    const container =
+        document.getElementById(
+            "teacherList"
+        );
+
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem(
+                getTeacherStorageKey()
+            )
+        ) || {};
+
+
+    let html = "";
+
+
+    subjects.forEach(
+        function(subject) {
+
+            const teacher =
+                saved[
+                    subject.name
+                ];
+
+
+            if (!teacher) {
+
+                return;
+
+            }
+
+
+            html += `
+
+                <div class="teacher-row">
+
+                    <div class="teacher-details">
+
+                        <h3>
+                            ${escapeHTML(
+                                teacher
+                            )}
+                        </h3>
+
+                        <p>
+                            ${escapeHTML(
+                                getSchool()
+                            )}
+                            —
+                            ${escapeHTML(
+                                getSection()
+                            )}
+                        </p>
+
+                        <span class="subject-tag">
+                            ${subject.icon}
+                            ${escapeHTML(
+                                subject.name
+                            )}
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="remove-button"
+                        onclick="removeTeacher('${escapeHTML(subject.name)}')"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    if (!html) {
+
+        container.innerHTML = `
+
+            <div class="empty-message">
+
+                No subject teachers assigned yet.
+
+                <br><br>
+
+                Add a teacher above and
+                click "Save Subject Teachers".
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        html;
+
+}
+
+
+/* =========================================
+   REMOVE TEACHER
+========================================= */
+
+function removeTeacher(
+    subjectName
+) {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem(
+                getTeacherStorageKey()
+            )
+        ) || {};
+
+
+    delete saved[
+        subjectName
+    ];
+
+
+    localStorage.setItem(
+
+        getTeacherStorageKey(),
+
+        JSON.stringify(
+            saved
+        )
+
+    );
+
+
+    const subject =
+        subjects.find(
+            function(item) {
+
+                return (
+                    item.name ===
+                    subjectName
+                );
+
+            }
+        );
+
+
+    if (subject) {
+
+        document.getElementById(
+            subject.id
+        ).value = "";
+
+    }
+
+
+    displayTeacherList();
+
+
+    showNotification(
+        subjectName +
+        " teacher assignment removed."
+    );
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+function showNotification(
+    message
+) {
+
+    const notification =
+        document.getElementById(
+            "notification"
+        );
+
+
+    notification.textContent =
+        message;
+
+
+    notification.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            notification.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
+
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+loadClassInformation();
+
+loadSubjectTeachers();
+
+</script>
+
+
+</body>
+
+</html>

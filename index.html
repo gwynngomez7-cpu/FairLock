@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FairLock</title>
+
+    <style>
+
+        /* ==============================
+           FAIRLOCK GLASSMORPHISM DESIGN
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    #b9e5ff 0%,
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 85% 20%,
+                    #d8c4ff 0%,
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 50% 90%,
+                    #c8f3f0 0%,
+                    transparent 35%
+                ),
+
+                #eef3ff;
+
+            color: #4d536b;
+
+        }
+
+
+        /* ==============================
+           MAIN GLASS CARD
+        ============================== */
+
+        body > div {
+
+            width: 90%;
+
+            max-width: 850px;
+
+            padding: 50px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.48);
+
+            backdrop-filter: blur(25px);
+
+            -webkit-backdrop-filter: blur(25px);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.75);
+
+            box-shadow:
+                0 25px 60px rgba(80, 90, 150, 0.18);
+
+            text-align: center;
+
+        }
+
+
+        /* ==============================
+           TITLE
+        ============================== */
+
+        h1 {
+
+            font-size: 45px;
+
+            margin-bottom: 15px;
+
+            color: #6655b5;
+
+            text-shadow:
+                0 3px 15px rgba(102, 85, 181, 0.15);
+
+        }
+
+
+        /* ==============================
+           DEVELOPER
+        ============================== */
+
+        h4 {
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            color: #737b91;
+
+            font-weight: normal;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        /* ==============================
+           FEATURES TITLE
+        ============================== */
+
+        h3 {
+
+            font-size: 23px;
+
+            color: #6257a5;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* ==============================
+           FEATURE ITEMS
+        ============================== */
+
+        h5 {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            margin: 10px auto;
+
+            padding: 15px 18px;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            color: #5e667b;
+
+            background:
+                rgba(255, 255, 255, 0.55);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.75);
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 15px rgba(100, 110, 160, 0.06);
+
+            transition: 0.25s;
+
+        }
+
+
+        h5:hover {
+
+            transform: translateY(-2px);
+
+            background:
+                rgba(255, 255, 255, 0.75);
+
+            box-shadow:
+                0 8px 20px rgba(100, 110, 160, 0.12);
+
+        }
+
+
+        /* ==============================
+           LINKS / BUTTONS
+        ============================== */
+
+        a {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            border-radius: 13px;
+
+            padding: 13px 20px;
+
+            transition: 0.25s;
+
+        }
+
+
+        /* FACEBOOK */
+
+        a[href*="facebook"] {
+
+            margin-top: 25px;
+
+            background:
+                rgba(255, 255, 255, 0.65);
+
+            color: #6659ad;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.8);
+
+            box-shadow:
+                0 7px 18px rgba(90, 100, 160, 0.08);
+
+        }
+
+
+        a[href*="facebook"]:hover {
+
+            transform: translateY(-3px);
+
+            background: white;
+
+        }
+
+
+        /* ==============================
+           ENROLL BUTTON
+        ============================== */
+
+        a[href="enrollnow.html"] {
+
+            margin-top: 12px;
+
+            padding: 15px 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4ed6c2,
+                    #27b9ad
+                );
+
+            color: white;
+
+            border: none;
+
+            box-shadow:
+                0 10px 25px rgba(39, 185, 173, 0.25);
+
+        }
+
+
+        a[href="enrollnow.html"]:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 14px 30px rgba(39, 185, 173, 0.35);
+
+        }
+
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 20px 10px;
+
+            }
+
+            body > div {
+
+                width: 100%;
+
+                padding: 30px 20px;
+
+                border-radius: 23px;
+
+            }
+
+            h1 {
+
+                font-size: 34px;
+
+            }
+
+            h3 {
+
+                font-size: 20px;
+
+            }
+
+            h5 {
+
+                font-size: 13px;
+
+            }
+
+            a {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- YOUR ORIGINAL FAIRLOCK CONTENT -->
+
+    <div>
+
+        <h1>
+            <b>Welcome to FairLock!</b>
+        </h1>
+
+
+        <h4>
+            <i>
+                Developed by Dymmples Gwynn A. Gomez
+                <br>
+                from Tacurong National High School - STEP
+            </i>
+        </h4>
+
+
+        <h3>
+            Special features of this application
+        </h3>
+
+
+        <h5>
+            -Automatic device regulation of scheduled class hours
+        </h5>
+
+        <h5>
+            -Teacher-controlled application
+        </h5>
+
+        <h5>
+            -Tracker of student participation and recitation quotas
+        </h5>
+
+        <h5>
+            -Camera-monitored and monitor detection during monitored assessment
+        </h5>
+
+        <h5>
+            -Generation of participation and engagement reports
+        </h5>
+
+        <h5>
+            -Automatic locking of students' phones during classes
+        </h5>
+
+        <h5>
+            -Class schedule tracker and reminder
+        </h5>
+
+
+        <a
+            href="https://www.facebook.com/TacurongNHS.SupremeSecondaryLearnerGovernment"
+            target="_blank"
+        >
+            TACURONG NATIONAL HIGH SCHOOL - FB PAGE
+        </a>
+
+
+        <br>
+
+
+        <a
+            href="enrollnow.html"
+            target="_self"
+        >
+            Enroll at FairLock now!
+        </a>
+
+    </div>
+
+</body>
+
+</html>

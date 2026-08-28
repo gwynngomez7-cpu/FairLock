@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FairLock - Profile</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+        ========================================= */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f7fb;
+
+            color: #26354a;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 235px;
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #102c4c,
+                    #173f67
+                );
+
+            padding: 30px 18px;
+
+            box-shadow:
+                5px 0 25px rgba(0, 0, 0, 0.08);
+
+            z-index: 10;
+
+        }
+
+
+        .sidebar-logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 40px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .sidebar-logo::after {
+
+            content:
+                "Smart Digital Classroom";
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #b9cce0;
+
+            font-size: 9px;
+
+            font-weight: normal;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .nav-button {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            margin-bottom: 10px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: transparent;
+
+            color: #dce8f4;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .nav-button:hover {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            transform:
+                translateX(3px);
+
+        }
+
+
+        .nav-button.active {
+
+            background: white;
+
+            color: #173f67;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.12);
+
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+
+            margin-left: 235px;
+
+            min-height: 100vh;
+
+            padding: 35px 45px;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        header h1 {
+
+            font-size: 30px;
+
+            color: #173f67;
+
+        }
+
+
+        header p {
+
+            margin-top: 6px;
+
+            color: #7a8797;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           PROFILE LAYOUT
+        ========================================= */
+
+        .profile-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 25px;
+
+        }
+
+
+        /* =========================================
+           CARD
+        ========================================= */
+
+        .dashboard-card {
+
+            background: white;
+
+            border-radius: 17px;
+
+            padding: 30px;
+
+            border:
+                1px solid #e4eaf1;
+
+            box-shadow:
+                0 8px 25px
+                rgba(36, 57, 80, 0.06);
+
+        }
+
+
+        .dashboard-card h2 {
+
+            color: #173f67;
+
+            font-size: 21px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .dashboard-card h3 {
+
+            color: #173f67;
+
+            font-size: 16px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =========================================
+           PROFILE PHOTO
+        ========================================= */
+
+        .profile-page-photo {
+
+            width: 145px;
+
+            height: 145px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            display: block;
+
+            margin: 0 auto 18px;
+
+            background: #e9eef4;
+
+            border:
+                5px solid #edf3f8;
+
+        }
+
+
+        .default-profile {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 60px;
+
+            color: #7890a8;
+
+        }
+
+
+        /* =========================================
+           CHANGE PHOTO BUTTON
+        ========================================= */
+
+        .small-button {
+
+            border: none;
+
+            border-radius: 9px;
+
+            padding: 10px 17px;
+
+            background: #173f67;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .small-button:hover {
+
+            background: #28618f;
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .photo-button-container {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* =========================================
+           STUDENT NAME
+        ========================================= */
+
+        #profileName {
+
+            text-align: center;
+
+            color: #173f67;
+
+            font-size: 23px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        /* =========================================
+           STUDENT INFORMATION
+        ========================================= */
+
+        .info-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid #edf0f3;
+
+        }
+
+
+        .info-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .info-label {
+
+            color: #7a8797;
+
+            font-size: 13px;
+
+        }
+
+
+        .info-value {
+
+            color: #26354a;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-align: right;
+
+        }
+
+
+        /* =========================================
+           PERFORMANCE
+        ========================================= */
+
+        .performance-box {
+
+            text-align: center;
+
+            padding: 20px 0;
+
+        }
+
+
+        .big-number {
+
+            font-size: 55px;
+
+            font-weight: bold;
+
+            color: #173f67;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .performance-label {
+
+            color: #7a8797;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           ACTIVITIES
+        ========================================= */
+
+        .activity-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid #edf0f3;
+
+        }
+
+
+        .activity-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .activity-title {
+
+            color: #173f67;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+        }
+
+
+        .activity-subject {
+
+            margin-top: 4px;
+
+            color: #8a95a3;
+
+            font-size: 11px;
+
+        }
+
+
+        .activity-score {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+        }
+
+
+        .score-good {
+
+            color: #32865b;
+
+        }
+
+
+        .score-low {
+
+            color: #d15c61;
+
+        }
+
+
+        /* =========================================
+           EMPTY MESSAGE
+        ========================================= */
+
+        .empty-message {
+
+            padding: 30px;
+
+            text-align: center;
+
+            color: #8b96a5;
+
+            background: #f8fafc;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+
+                width: 190px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 190px;
+
+                padding: 30px;
+
+            }
+
+
+            .profile-layout {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                padding: 18px;
+
+            }
+
+
+            .sidebar-logo {
+
+                margin-bottom: 20px;
+
+            }
+
+
+            .nav-button {
+
+                display: inline-block;
+
+                width: auto;
+
+                margin-right: 5px;
+
+                margin-bottom: 5px;
+
+            }
+
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 20px;
+
+            }
+
+
+            header h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .info-item {
+
+                flex-direction: column;
+
+                gap: 5px;
+
+            }
+
+
+            .info-value {
+
+                text-align: left;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================= -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+            FairLock
+        </div>
+
+
+        <button
+            onclick="location.href='dashboard.html'"
+            class="nav-button"
+        >
+            🏠 Dashboard
+        </button>
+
+
+        <button
+            onclick="location.href='assessment.html'"
+            class="nav-button"
+        >
+            📝 Assessment To Do
+        </button>
+
+
+        <button
+            onclick="location.href='quotas.html'"
+            class="nav-button"
+        >
+            🎯 Quotas To Achieve
+        </button>
+
+
+        <button
+            onclick="location.href='pastactivities.html'"
+            class="nav-button"
+        >
+            📚 Past Activities
+        </button>
+
+
+        <button
+            onclick="location.href='profile.html'"
+            class="nav-button active"
+        >
+            👤 Profile
+        </button>
+
+
+        <button
+            onclick="location.href='settings.html'"
+            class="nav-button"
+        >
+            ⚙ Settings
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <div class="main-content">
+
+
+        <header>
+
+            <div>
+
+                <h1>
+                    Student Profile
+                </h1>
+
+                <p>
+                    View your FairLock student information and performance.
+                </p>
+
+            </div>
+
+        </header>
+
+
+
+        <div class="profile-layout">
+
+
+            <!-- =================================
+                 STUDENT INFORMATION
+            ================================= -->
+
+            <div class="dashboard-card">
+
+
+                <div id="profilePhotoContainer">
+
+                    <img
+                        id="profilePhoto"
+                        class="profile-page-photo"
+                        alt="Student Profile Photo"
+                    >
+
+                </div>
+
+
+                <div class="photo-button-container">
+
+                    <input
+                        type="file"
+                        id="profileUpload"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <button
+                        class="small-button"
+                        onclick="
+                            document
+                            .getElementById('profileUpload')
+                            .click()
+                        "
+                    >
+                        📷 Change Photo
+                    </button>
+
+                </div>
+
+
+                <h2 id="profileName">
+                    Student
+                </h2>
+
+
+
+                <!-- SCHOOL -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        🏫 School
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="profileSchool"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+
+                <!-- GRADE -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        🎓 Grade
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="profileGrade"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+
+                <!-- SECTION -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        📚 Section
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="profileSection"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+
+                <!-- LRN -->
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        🆔 Learner Reference Number
+                    </span>
+
+                    <span
+                        class="info-value"
+                        id="profileLRN"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 PERFORMANCE
+            ================================= -->
+
+            <div class="dashboard-card">
+
+
+                <h2>
+                    📊 Student Performance
+                </h2>
+
+
+                <div class="performance-box">
+
+                    <div class="big-number">
+
+                        <span id="profileAverage">
+                            0
+                        </span>%
+
+                    </div>
+
+
+                    <p class="performance-label">
+                        Overall recorded percentage
+                    </p>
+
+                </div>
+
+
+                <h3>
+                    Recorded Activities
+                </h3>
+
+
+                <div id="profileActivities">
+
+                    <div class="empty-message">
+                        No activities recorded yet.
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="js/app.js"></script>
+
+
+    <script>
+
+        /*
+         * LOAD STUDENT INFORMATION
+         */
+
+        function loadProfileStudentInfo() {
+
+            const studentName =
+                localStorage.getItem("studentName")
+                || "Student";
+
+
+            const savedSchool =
+                localStorage.getItem("school")
+                || "";
+
+
+            const grade =
+                localStorage.getItem("grade")
+                || "—";
+
+
+            const section =
+                localStorage.getItem("section")
+                || "—";
+
+
+            const lrn =
+                localStorage.getItem("lrn")
+                || "—";
+
+
+            /*
+             * SCHOOL NAME FIX
+             *
+             * Your enroll.html currently saves
+             * values such as "school1",
+             * "school4", etc.
+             *
+             * This converts those values
+             * into the actual school names.
+             */
+
+            const schoolNames = {
+
+                school1:
+                    "Tacurong National High School",
+
+                school2:
+                    "Tacurong Pilot Elementary School",
+
+                school3:
+                    "Adventist Elementary School of Tacurong City Inc.",
+
+                school4:
+                    "Upper Katungal National High School",
+
+                school5:
+                    "San Antonio Elementary School",
+
+                school6:
+                    "San Emmanuel National High School",
+
+                school7:
+                    "Apolinario S. Bernardo National High School",
+
+                school8:
+                    "Notre Dame of Tacurong College",
+
+                school9:
+                    "St. John Early Learning Center",
+
+                school10:
+                    "South Central Mindanao College of Science and Technology",
+
+                school11:
+                    "Southern Mindanao Institute of Technology",
+
+                school12:
+                    "Notre Dame–Siena College of Tacurong",
+
+                school13:
+                    "Good Shepherd's Vision for Excellent Education",
+
+                school14:
+                    "VMC Asian College Foundation, Inc.",
+
+                school15:
+                    "Siloam ABC Learning Center",
+
+                school16:
+                    "Rockfort Preparatory School",
+
+                school17:
+                    "Jean Piaget School Inc.",
+
+                school18:
+                    "Other School"
+
+            };
+
+
+            /*
+             * If the saved value is
+             * "school4", show the actual
+             * school name.
+             */
+
+            const school =
+                schoolNames[savedSchool]
+                || savedSchool
+                || "—";
+
+
+            document.getElementById(
+                "profileName"
+            ).textContent =
+                studentName;
+
+
+            document.getElementById(
+                "profileSchool"
+            ).textContent =
+                school;
+
+
+            document.getElementById(
+                "profileGrade"
+            ).textContent =
+                grade;
+
+
+            document.getElementById(
+                "profileSection"
+            ).textContent =
+                section;
+
+
+            document.getElementById(
+                "profileLRN"
+            ).textContent =
+                lrn;
+
+        }
+
+
+
+        /*
+         * LOAD PROFILE PHOTO
+         */
+
+        function loadProfilePhoto() {
+
+            const savedPhoto =
+                localStorage.getItem(
+                    "studentPhoto"
+                );
+
+
+            const photo =
+                document.getElementById(
+                    "profilePhoto"
+                );
+
+
+            if (savedPhoto) {
+
+                photo.src =
+                    savedPhoto;
+
+            }
+
+            else {
+
+                photo.style.display =
+                    "none";
+
+                const container =
+                    document.getElementById(
+                        "profilePhotoContainer"
+                    );
+
+
+                container.innerHTML = `
+
+                    <div
+                        class="profile-page-photo default-profile"
+                    >
+                        👤
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+
+        /*
+         * UPLOAD PROFILE PHOTO
+         */
+
+        document
+        .getElementById("profileUpload")
+        .addEventListener(
+            "change",
+            function() {
+
+                const file =
+                    this.files[0];
+
+
+                if (!file) {
+                    return;
+                }
+
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function(event) {
+
+                        localStorage.setItem(
+                            "studentPhoto",
+                            event.target.result
+                        );
+
+
+                        loadProfilePhoto();
+
+                    };
+
+
+                reader.readAsDataURL(file);
+
+            }
+        );
+
+
+
+        /*
+         * LOAD PERFORMANCE
+         */
+
+        function loadProfilePerformance() {
+
+            const activities =
+                JSON.parse(
+                    localStorage.getItem(
+                        "activities"
+                    )
+                ) || [];
+
+
+            const averageElement =
+                document.getElementById(
+                    "profileAverage"
+                );
+
+
+            const activitiesContainer =
+                document.getElementById(
+                    "profileActivities"
+                );
+
+
+            if (
+                activities.length === 0
+            ) {
+
+                averageElement.textContent =
+                    "0";
+
+
+                activitiesContainer.innerHTML = `
+
+                    <div class="empty-message">
+                        No activities recorded yet.
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            let total =
+                0;
+
+
+            activities.forEach(
+                function(activity) {
+
+                    total +=
+                        Number(
+                            activity.score || 0
+                        );
+
+                }
+            );
+
+
+            const average =
+                Math.round(
+                    total /
+                    activities.length
+                );
+
+
+            averageElement.textContent =
+                average;
+
+
+            let html =
+                "";
+
+
+            activities.forEach(
+                function(activity) {
+
+                    const score =
+                        Number(
+                            activity.score || 0
+                        );
+
+
+                    const scoreClass =
+                        score >= 50
+                        ? "score-good"
+                        : "score-low";
+
+
+                    html += `
+
+                        <div
+                            class="activity-item"
+                        >
+
+                            <div>
+
+                                <div
+                                    class="activity-title"
+                                >
+                                    ${
+                                        activity.title
+                                        ||
+                                        "Untitled Activity"
+                                    }
+                                </div>
+
+                                <div
+                                    class="activity-subject"
+                                >
+                                    ${
+                                        activity.subject
+                                        ||
+                                        "General"
+                                    }
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="
+                                    activity-score
+                                    ${scoreClass}
+                                "
+                            >
+                                ${score}%
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+            activitiesContainer.innerHTML =
+                html;
+
+        }
+
+
+
+        /*
+         * INITIALIZE PROFILE
+         */
+
+        loadProfileStudentInfo();
+
+        loadProfilePhoto();
+
+        loadProfilePerformance();
+
+    </script>
+
+
+</body>
+
+</html>

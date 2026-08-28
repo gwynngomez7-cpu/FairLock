@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Students</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #26354a;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 235px;
+    height: 100vh;
+    padding: 30px 18px;
+    background: linear-gradient(180deg,#102c4c,#173f67);
+}
+
+.sidebar-logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sidebar-subtitle {
+    color: #b9cce0;
+    font-size: 9px;
+    text-align: center;
+    margin: 7px 0 35px;
+}
+
+.nav-button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 9px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #dce8f4;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nav-button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-button.active {
+    background: white;
+    color: #173f67;
+    font-weight: bold;
+}
+
+.main-content {
+    margin-left: 235px;
+    padding: 35px 45px;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #173f67;
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 6px;
+    color: #7b8796;
+    font-size: 13px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 28px;
+    border: 1px solid #e3e9f0;
+    box-shadow: 0 7px 20px rgba(30,50,70,0.05);
+}
+
+.card h2 {
+    color: #173f67;
+    margin-bottom: 8px;
+}
+
+.search {
+    width: 100%;
+    height: 46px;
+    margin: 20px 0;
+    padding: 0 15px;
+    border: 1px solid #dbe3eb;
+    border-radius: 10px;
+    outline: none;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: #eef4f9;
+    padding: 14px;
+    text-align: left;
+    color: #526579;
+    font-size: 12px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 13px;
+}
+
+.student-name {
+    color: #173f67;
+    font-weight: bold;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    background: #e7f7ef;
+    color: #32865b;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #8995a3;
+}
+
+.developer {
+    text-align: center;
+    color: #9aa6b4;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="sidebar-logo">
+FairLock
+</div>
+
+<div class="sidebar-subtitle">
+Teacher Control Panel
+</div>
+
+<button class="nav-button"
+onclick="location.href='teacher-dashboard.html'">
+🏠 Dashboard
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-schedule.html'">
+🗓 Schedule
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-assessment.html'">
+📝 Assessment
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-participation.html'">
+📊 Participation
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-settings.html'">
+⚙ Settings
+</button>
+
+</div>
+
+<div class="main-content">
+
+<header>
+
+<h1>
+Students
+</h1>
+
+<p>
+Students enrolled in your assigned section.
+</p>
+
+</header>
+
+<div class="card">
+
+<h2>
+👥 Section Students
+</h2>
+
+<p style="color:#7b8796;font-size:13px;">
+Only students belonging to the teacher's selected
+school and section should appear here.
+</p>
+
+<input
+class="search"
+id="searchStudent"
+placeholder="Search student..."
+oninput="displayStudents()"
+>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Student
+</th>
+
+<th>
+School
+</th>
+
+<th>
+Grade
+</th>
+
+<th>
+Section
+</th>
+
+<th>
+LRN
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="developer">
+Developed by Dymmples Gwynn A. Gomez
+</div>
+
+</div>
+
+<script>
+
+function displayStudents() {
+
+    const teacherSchool =
+        localStorage.getItem("teacherSchool");
+
+    const teacherSection =
+        localStorage.getItem("teacherSection");
+
+    const students =
+        JSON.parse(
+            localStorage.getItem("enrolledStudents")
+        ) || [];
+
+    const search =
+        document.getElementById(
+            "searchStudent"
+        ).value.toLowerCase();
+
+    const table =
+        document.getElementById(
+            "studentTable"
+        );
+
+    const filtered =
+        students.filter(function(student) {
+
+            const sameSchool =
+                student.school === teacherSchool;
+
+            const sameSection =
+                student.section === teacherSection;
+
+            const matches =
+                (student.name || "")
+                .toLowerCase()
+                .includes(search);
+
+            return sameSchool &&
+                   sameSection &&
+                   matches;
+        });
+
+    if(filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No enrolled students found
+                    for this school and section.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML =
+        filtered.map(function(student) {
+
+            return `
+                <tr>
+
+                    <td class="student-name">
+                        ${student.name || "Student"}
+                    </td>
+
+                    <td>
+                        ${student.school || ""}
+                    </td>
+
+                    <td>
+                        ${student.grade || ""}
+                    </td>
+
+                    <td>
+                        ${student.section || ""}
+                    </td>
+
+                    <td>
+                        ${student.lrn || ""}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            Enrolled
+                        </span>
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+}
+
+displayStudents();
+
+</script>
+
+</body>
+</html>

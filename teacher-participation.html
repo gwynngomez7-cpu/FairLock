@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Participation</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #26354a;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 235px;
+    height: 100vh;
+    padding: 30px 18px;
+    background: linear-gradient(180deg,#102c4c,#173f67);
+}
+
+.sidebar-logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sidebar-subtitle {
+    color: #b9cce0;
+    font-size: 9px;
+    text-align: center;
+    margin: 7px 0 35px;
+}
+
+.nav-button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 9px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #dce8f4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-button.active {
+    background: white;
+    color: #173f67;
+    font-weight: bold;
+}
+
+.main-content {
+    margin-left: 235px;
+    padding: 35px 45px;
+}
+
+header h1 {
+    color: #173f67;
+    font-size: 30px;
+}
+
+header p {
+    color: #7b8796;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 28px;
+    margin-top: 25px;
+    border: 1px solid #e3e9f0;
+    box-shadow: 0 7px 20px rgba(30,50,70,0.05);
+}
+
+.card h2 {
+    color: #173f67;
+    margin-bottom: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #eef4f9;
+    padding: 14px;
+    text-align: left;
+    font-size: 12px;
+    color: #526579;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 13px;
+}
+
+.name {
+    color: #173f67;
+    font-weight: bold;
+}
+
+.points {
+    font-weight: bold;
+    color: #28618f;
+}
+
+.participation {
+    color: #32865b;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #8b96a5;
+}
+
+.developer {
+    text-align: center;
+    color: #9aa6b4;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="sidebar-logo">
+FairLock
+</div>
+
+<div class="sidebar-subtitle">
+Teacher Control Panel
+</div>
+
+<button class="nav-button"
+onclick="location.href='teacher-dashboard.html'">
+🏠 Dashboard
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-schedule.html'">
+🗓 Schedule
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-assessment.html'">
+📝 Assessment
+</button>
+
+<button class="nav-button active"
+onclick="location.href='teacher-participation.html'">
+📊 Participation
+</button>
+
+<button class="nav-button"
+onclick="location.href='teacher-settings.html'">
+⚙ Settings
+</button>
+
+</div>
+
+<div class="main-content">
+
+<header>
+
+<h1>
+Student Participation
+</h1>
+
+<p>
+Monitor participation and classroom engagement.
+</p>
+
+</header>
+
+<div class="card">
+
+<h2>
+📊 Participation Records
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Rank
+</th>
+
+<th>
+Student
+</th>
+
+<th>
+Recitations
+</th>
+
+<th>
+Activities
+</th>
+
+<th>
+Participation
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="participationTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>
+🎯 Participation Goal
+</h2>
+
+<p style="
+color:#7b8796;
+font-size:13px;
+line-height:1.6;
+">
+
+Track student engagement throughout classroom
+activities. Participation data can be used to
+identify students who may need additional
+learning support.
+
+</p>
+
+</div>
+
+<div class="developer">
+Developed by Dymmples Gwynn A. Gomez
+</div>
+
+</div>
+
+<script>
+
+function displayParticipation() {
+
+    const students =
+        JSON.parse(
+            localStorage.getItem(
+                "enrolledStudents"
+            )
+        ) || [];
+
+    const teacherSchool =
+        localStorage.getItem(
+            "teacherSchool"
+        );
+
+    const teacherSection =
+        localStorage.getItem(
+            "teacherSection"
+        );
+
+    const filtered =
+        students.filter(function(student) {
+
+            return student.school === teacherSchool &&
+                   student.section === teacherSection;
+
+        });
+
+    const table =
+        document.getElementById(
+            "participationTable"
+        );
+
+    if(filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td
+                    colspan="5"
+                    class="empty"
+                >
+                    No students recorded
+                    for this section yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML =
+        filtered.map(
+            function(student,index) {
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${index + 1}
+                        </td>
+
+                        <td class="name">
+                            ${student.name || "Student"}
+                        </td>
+
+                        <td>
+                            0
+                        </td>
+
+                        <td>
+                            0
+                        </td>
+
+                        <td class="participation">
+                            0%
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+
+}
+
+displayParticipation();
+
+</script>
+
+</body>
+</html>

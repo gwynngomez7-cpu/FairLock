@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Teacher Login</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #102c4c,
+            #1e527e
+        );
+
+    padding: 20px;
+}
+
+.login-card {
+
+    width: 100%;
+    max-width: 430px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 45px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.20);
+
+    text-align: center;
+}
+
+.logo {
+
+    width: 75px;
+    height: 75px;
+
+    margin: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #173f67,
+            #28618f
+        );
+
+    color: white;
+
+    font-size: 32px;
+}
+
+h1 {
+    color: #173f67;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+
+    color: #7c8795;
+
+    font-size: 13px;
+
+    margin-bottom: 30px;
+}
+
+label {
+
+    display: block;
+
+    text-align: left;
+
+    color: #45576b;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+}
+
+input,
+select {
+
+    width: 100%;
+
+    height: 48px;
+
+    border: 1px solid #dce4ec;
+
+    border-radius: 10px;
+
+    padding: 0 14px;
+
+    margin-bottom: 18px;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+input:focus,
+select:focus {
+
+    border-color: #28618f;
+
+    box-shadow:
+        0 0 0 3px rgba(40,97,143,.10);
+}
+
+.login-button {
+
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #173f67;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.login-button:hover {
+
+    background: #28618f;
+
+    transform: translateY(-2px);
+}
+
+#error-message {
+
+    min-height: 18px;
+
+    margin-top: 15px;
+
+    color: #c94d60;
+
+    font-size: 12px;
+}
+
+.school-note {
+
+    margin-top: 25px;
+
+    color: #8b96a5;
+
+    font-size: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+        🔒
+    </div>
+
+    <h1>
+        FairLock
+    </h1>
+
+    <p class="subtitle">
+        Teacher Control Portal
+    </p>
+
+    <label>
+        Teacher Name
+    </label>
+
+    <input
+        id="teacherName"
+        type="text"
+        placeholder="Enter your name"
+    >
+
+    <label>
+        School
+    </label>
+
+    <select id="teacherSchool">
+
+        <option value="">
+            Select your school
+        </option>
+
+        <option>
+            Tacurong National High School
+        </option>
+
+        <option>
+            Tacurong Pilot Elementary School
+        </option>
+
+        <option>
+            Upper Katungal National High School
+        </option>
+
+        <option>
+            San Emmanuel National High School
+        </option>
+
+        <option>
+            Other School
+        </option>
+
+    </select>
+
+    <label>
+        Grade
+    </label>
+
+    <select id="teacherGrade">
+
+        <option value="">
+            Select grade
+        </option>
+
+        <option>Grade 1</option>
+        <option>Grade 2</option>
+        <option>Grade 3</option>
+        <option>Grade 4</option>
+        <option>Grade 5</option>
+        <option>Grade 6</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>Grade 11</option>
+        <option>Grade 12</option>
+
+    </select>
+
+    <label>
+        Section
+    </label>
+
+    <input
+        id="teacherSection"
+        type="text"
+        placeholder="Example: Meyer"
+    >
+
+    <button
+        class="login-button"
+        onclick="teacherLogin()"
+    >
+        ENTER TEACHER PORTAL
+    </button>
+
+    <p id="error-message"></p>
+
+    <p class="school-note">
+        FairLock • Smart Digital Classroom Platform
+    </p>
+
+</div>
+
+<script>
+
+function teacherLogin() {
+
+    const name =
+        document.getElementById("teacherName").value.trim();
+
+    const school =
+        document.getElementById("teacherSchool").value;
+
+    const grade =
+        document.getElementById("teacherGrade").value;
+
+    const section =
+        document.getElementById("teacherSection").value.trim();
+
+    const error =
+        document.getElementById("error-message");
+
+    if (
+        name === "" ||
+        school === "" ||
+        grade === "" ||
+        section === ""
+    ) {
+
+        error.textContent =
+            "Please complete all teacher information.";
+
+        return;
+    }
+
+    localStorage.setItem(
+        "teacherName",
+        name
+    );
+
+    localStorage.setItem(
+        "teacherSchool",
+        school
+    );
+
+    localStorage.setItem(
+        "teacherGrade",
+        grade
+    );
+
+    localStorage.setItem(
+        "teacherSection",
+        section
+    );
+
+    window.location.href =
+        "teacher-dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FairLock - Student Setup</title>
+
+
+    <style>
+
+        /* =====================================
+           RESET
+        ===================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================
+           BODY
+        ===================================== */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 35px 20px;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 15%,
+                    #b9e7ff 0%,
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    #d9c8ff 0%,
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 80% 90%,
+                    #bceee7 0%,
+                    transparent 30%
+                ),
+
+                #edf2ff;
+
+            color: #535c72;
+
+        }
+
+
+        /* =====================================
+           MAIN REGISTRATION WINDOW
+        ===================================== */
+
+        .setup-container {
+
+            width: 100%;
+
+            max-width: 620px;
+
+            padding: 42px 48px;
+
+            background:
+                rgba(255, 255, 255, 0.55);
+
+            backdrop-filter: blur(25px);
+
+            -webkit-backdrop-filter: blur(25px);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.85);
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 25px 60px rgba(75, 90, 150, 0.20);
+
+        }
+
+
+        /* =====================================
+           LOGO
+        ===================================== */
+
+        .logo {
+
+            width: 65px;
+
+            height: 65px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7f8fd1,
+                    #9b88c9
+                );
+
+            color: white;
+
+            font-size: 28px;
+
+            box-shadow:
+                0 10px 25px rgba(100, 100, 170, 0.22);
+
+        }
+
+
+        /* =====================================
+           TITLE
+        ===================================== */
+
+        h1 {
+
+            text-align: center;
+
+            font-size: 34px;
+
+            color: #6257a5;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #858da0;
+
+            font-size: 13px;
+
+            margin-bottom: 32px;
+
+        }
+
+
+        /* =====================================
+           FORM LABELS
+        ===================================== */
+
+        label {
+
+            display: block;
+
+            margin-top: 17px;
+
+            margin-bottom: 7px;
+
+            color: #5c6479;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =====================================
+           INPUTS AND SELECTS
+        ===================================== */
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding: 0 15px;
+
+            border-radius: 13px;
+
+            border:
+                1px solid rgba(160, 165, 195, 0.35);
+
+            background:
+                rgba(255, 255, 255, 0.70);
+
+            color: #596176;
+
+            font-size: 13px;
+
+            outline: none;
+
+            transition: 0.2s;
+
+        }
+
+
+        input::placeholder {
+
+            color: #a2a8b6;
+
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #8b7dcc;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px rgba(139, 125, 204, 0.12);
+
+        }
+
+
+        select {
+
+            cursor: pointer;
+
+        }
+
+
+        /* =====================================
+           TWO-COLUMN ROW
+        ===================================== */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+
+        }
+
+
+        /* =====================================
+           LRN NOTE
+        ===================================== */
+
+        .lrn-note {
+
+            margin-top: 6px;
+
+            color: #9a9fac;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =====================================
+           CONTINUE BUTTON
+        ===================================== */
+
+        .continue-button {
+
+            width: 100%;
+
+            height: 50px;
+
+            margin-top: 30px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4ed6c2,
+                    #2ab9ae
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 0.4px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px rgba(42, 185, 174, 0.25);
+
+            transition: 0.25s;
+
+        }
+
+
+        .continue-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 30px rgba(42, 185, 174, 0.35);
+
+        }
+
+
+        .continue-button:active {
+
+            transform: translateY(0);
+
+        }
+
+
+        /* =====================================
+           ERROR MESSAGE
+        ===================================== */
+
+        #error-message {
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            color: #d56b6b;
+
+            font-size: 12px;
+
+            min-height: 18px;
+
+        }
+
+
+        /* =====================================
+           SECURITY / FOOTER
+        ===================================== */
+
+        .secure-note {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #9299aa;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 20px 12px;
+
+            }
+
+
+            .setup-container {
+
+                padding: 32px 22px;
+
+                border-radius: 22px;
+
+            }
+
+
+            h1 {
+
+                font-size: 29px;
+
+            }
+
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         STUDENT SETUP FORM
+    ===================================== -->
+
+    <div class="setup-container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            🔒
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1>
+            FairLock
+        </h1>
+
+
+        <p class="subtitle">
+            Set up your student information
+        </p>
+
+
+
+        <!-- =================================
+             SCHOOL
+        ================================== -->
+
+        <label for="school">
+            School
+        </label>
+
+        <select id="school">
+
+            <option value="">
+                Select your school
+            </option>
+
+            <option value="school1">
+                Tacurong National High School
+            </option>
+
+            <option value="school2">
+                Tacurong Pilot Elementary School
+            </option>
+
+            <option value="school3">
+                Adventist Elementary School of Tacurong City Inc.
+            </option>
+
+            <option value="school4">
+                Upper Katungal National High School
+            </option>
+
+            <option value="school5">
+                San Antonio Elementary School
+            </option>
+
+            <option value="school6">
+                San Emmanuel National High School
+            </option>
+
+            <option value="school7">
+                Apolinario S. Bernardo National High School
+            </option>
+
+            <option value="school8">
+                Notre Dame of Tacurong College
+            </option>
+
+            <option value="school9">
+                St. John Early Learning Center
+            </option>
+
+            <option value="school10">
+                South Central Mindanao College of Science and Technology
+            </option>
+
+            <option value="school11">
+                Southern Mindanao Institute of Technology
+            </option>
+
+            <option value="school12">
+                Notre Dame–Siena College of Tacurong
+            </option>
+
+            <option value="school13">
+                Good Shepherd's Vision for Excellent Education
+            </option>
+
+            <option value="school14">
+                VMC Asian College Foundation, Inc.
+            </option>
+
+            <option value="school15">
+                Siloam ABC Learning Center
+            </option>
+
+            <option value="school16">
+                Rockfort Preparatory School
+            </option>
+
+            <option value="school17">
+                Jean Piaget School Inc.
+            </option>
+
+            <option value="school18">
+                Other School
+            </option>
+
+        </select>
+
+
+
+        <!-- =================================
+             GRADE + SECTION
+        ================================== -->
+
+        <div class="form-row">
+
+
+            <div>
+
+                <label for="grade">
+                    Grade
+                </label>
+
+                <select id="grade">
+
+                    <option value="">
+                        Select your grade
+                    </option>
+
+                    <option value="Grade 1">
+                        Grade 1
+                    </option>
+
+                    <option value="Grade 2">
+                        Grade 2
+                    </option>
+
+                    <option value="Grade 3">
+                        Grade 3
+                    </option>
+
+                    <option value="Grade 4">
+                        Grade 4
+                    </option>
+
+                    <option value="Grade 5">
+                        Grade 5
+                    </option>
+
+                    <option value="Grade 6">
+                        Grade 6
+                    </option>
+
+                    <option value="Grade 7">
+                        Grade 7
+                    </option>
+
+                    <option value="Grade 8">
+                        Grade 8
+                    </option>
+
+                    <option value="Grade 9">
+                        Grade 9
+                    </option>
+
+                    <option value="Grade 10">
+                        Grade 10
+                    </option>
+
+                    <option value="Grade 11">
+                        Grade 11
+                    </option>
+
+                    <option value="Grade 12">
+                        Grade 12
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label for="section">
+                    Section
+                </label>
+
+                <input
+                    type="text"
+                    id="section"
+                    placeholder="Enter your section"
+                >
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             FULL NAME
+        ================================== -->
+
+        <label for="name">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+        >
+
+
+
+        <!-- =================================
+             LRN
+        ================================== -->
+
+        <label for="lrn">
+            Learner Reference Number (LRN)
+        </label>
+
+        <input
+            type="text"
+            id="lrn"
+            placeholder="Enter your 12-digit LRN"
+            maxlength="12"
+        >
+
+        <p class="lrn-note">
+            Your LRN should contain exactly 12 digits.
+        </p>
+
+
+
+        <!-- =================================
+             CONTINUE
+        ================================== -->
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="continueSetup()"
+        >
+
+            Continue to FairLock
+            →
+
+        </button>
+
+
+
+        <!-- ERROR -->
+
+        <p id="error-message"></p>
+
+
+        <!-- SECURITY NOTE -->
+
+        <p class="secure-note">
+
+            🔒 Student information setup
+
+        </p>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+        function continueSetup() {
+
+            const school =
+                document.getElementById("school").value;
+
+            const grade =
+                document.getElementById("grade").value;
+
+            const section =
+                document.getElementById("section").value.trim();
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const lrn =
+                document.getElementById("lrn").value.trim();
+
+            const errorMessage =
+                document.getElementById("error-message");
+
+
+            /* CHECK EMPTY FIELDS */
+
+            if (
+                school === "" ||
+                grade === "" ||
+                section === "" ||
+                name === "" ||
+                lrn === ""
+            ) {
+
+                errorMessage.textContent =
+                    "Please complete all student information.";
+
+                return;
+
+            }
+
+
+            /* CHECK LRN */
+
+            if (!/^\d{12}$/.test(lrn)) {
+
+                errorMessage.textContent =
+                    "Please enter a valid 12-digit LRN.";
+
+                return;
+
+            }
+
+
+            /* SAVE STUDENT INFORMATION */
+
+            localStorage.setItem(
+                "school",
+                school
+            );
+
+            localStorage.setItem(
+                "grade",
+                grade
+            );
+
+            localStorage.setItem(
+                "section",
+                section
+            );
+
+            localStorage.setItem(
+                "studentName",
+                name
+            );
+
+            localStorage.setItem(
+                "lrn",
+                lrn
+            );
+
+
+            /* GO TO DASHBOARD */
+
+            window.location.href =
+                "Dashboard.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

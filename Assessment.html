@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Assessment</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #26354a;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 235px;
+    height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #102c4c,
+        #173f67
+    );
+
+    padding: 30px 18px;
+}
+
+.sidebar-logo {
+    color: white;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.sidebar-subtitle {
+    color: #b9cce0;
+    text-align: center;
+    font-size: 9px;
+    margin: 7px 0 35px;
+}
+
+.nav-button {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #dce8f4;
+
+    text-align: left;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.nav-button.active {
+    background: white;
+    color: #173f67;
+    font-weight: bold;
+}
+
+.main-content {
+    margin-left: 235px;
+    padding: 35px 45px;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #173f67;
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 7px;
+    color: #7b8796;
+    font-size: 13px;
+}
+
+.assessment-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-card,
+.camera-card {
+    background: white;
+    border-radius: 17px;
+    padding: 28px;
+    border: 1px solid #e4eaf1;
+    box-shadow: 0 8px 25px rgba(36,57,80,.06);
+    margin-bottom: 20px;
+}
+
+h2,
+h3 {
+    color: #173f67;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #7b8796;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+
+    font-size: 13px;
+    font-weight: bold;
+    color: #526579;
+}
+
+input,
+textarea {
+    width: 100%;
+
+    border: 1px solid #dfe6ed;
+    border-radius: 10px;
+
+    padding: 13px;
+
+    font-family: Arial;
+
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #28618f;
+}
+
+.main-button {
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #173f67;
+    color: white;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.main-button:hover {
+    background: #28618f;
+}
+
+#studentCamera {
+    width: 100%;
+
+    min-height: 230px;
+
+    object-fit: cover;
+
+    background: #101820;
+
+    border-radius: 12px;
+
+    margin: 15px 0;
+}
+
+.camera-status {
+    margin-top: 10px;
+}
+
+.empty-message {
+    background: #f8fafc;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.question {
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.question label {
+    font-weight: normal;
+}
+
+@media(max-width:800px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .assessment-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        FairLock
+    </div>
+
+    <div class="sidebar-subtitle">
+        Smart Digital Classroom
+    </div>
+
+
+    <button
+        onclick="location.href='Dashboard.html'"
+        class="nav-button"
+    >
+        🏠 Dashboard
+    </button>
+
+
+    <button
+        onclick="location.href='Assessment.html'"
+        class="nav-button active"
+    >
+        📝 Assessment To Do
+    </button>
+
+
+    <button
+        onclick="location.href='quotas.html'"
+        class="nav-button"
+    >
+        🎯 Quotas To Achieve
+    </button>
+
+
+    <button
+        onclick="location.href='pastactivities.html'"
+        class="nav-button"
+    >
+        📚 Past Activities
+    </button>
+
+
+    <button
+        onclick="location.href='profile.html'"
+        class="nav-button"
+    >
+        👤 Profile
+    </button>
+
+
+    <button
+        onclick="location.href='settings.html'"
+        class="nav-button"
+    >
+        ⚙ Settings
+    </button>
+
+</div>
+
+
+
+<div class="main-content">
+
+<header>
+
+    <h1>
+        Assessment To Do
+    </h1>
+
+    <p>
+        Complete assessments assigned through FairLock.
+    </p>
+
+</header>
+
+
+
+<div class="assessment-layout">
+
+
+<div class="dashboard-card">
+
+    <h2>
+        📝 Current Assessment
+    </h2>
+
+    <p>
+        Your teacher's uploaded assessment
+        will appear here.
+    </p>
+
+
+    <br>
+
+
+    <div id="quizQuestions">
+
+        <div class="empty-message">
+            No assessment available yet.
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div>
+
+
+<div class="camera-card">
+
+    <h3>
+        📷 Assessment Monitoring
+    </h3>
+
+    <p>
+        Camera monitoring can be activated
+        during an assessment.
+    </p>
+
+
+    <video
+        id="studentCamera"
+        autoplay
+        playsinline
+    ></video>
+
+
+    <button
+        class="main-button"
+        onclick="startCamera()"
+    >
+        START CAMERA
+    </button>
+
+
+    <p
+        id="cameraStatus"
+        class="camera-status"
+    >
+        Camera not started.
+    </p>
+
+</div>
+
+
+
+<div class="dashboard-card">
+
+    <h3>
+        👁 Monitoring Status
+    </h3>
+
+    <p>
+        Camera:
+        <strong id="cameraIndicator">
+            OFF
+        </strong>
+    </p>
+
+    <br>
+
+    <small>
+        Camera functionality requires
+        browser permission.
+    </small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+async function startCamera() {
+
+    const video =
+        document.getElementById(
+            "studentCamera"
+        );
+
+    const status =
+        document.getElementById(
+            "cameraStatus"
+        );
+
+    const indicator =
+        document.getElementById(
+            "cameraIndicator"
+        );
+
+
+    try {
+
+        const stream =
+            await navigator.mediaDevices
+            .getUserMedia({
+                video: true,
+                audio: false
+            });
+
+
+        video.srcObject = stream;
+
+        status.textContent =
+            "Camera is active.";
+
+        indicator.textContent =
+            "ON";
+
+    }
+
+    catch(error) {
+
+        status.textContent =
+            "Camera permission was denied or unavailable.";
+
+        indicator.textContent =
+            "OFF";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FairLock - Teacher Assessment</title>
+
+<style>
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f4f7fb;
+
+    color: #26354a;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 245px;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #102c4c,
+            #173f67
+        );
+
+    padding: 30px 18px;
+
+    box-shadow:
+        5px 0 25px
+        rgba(0,0,0,.08);
+
+    z-index: 10;
+}
+
+
+.sidebar-logo {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    margin-bottom: 7px;
+
+    letter-spacing: 1px;
+}
+
+
+.sidebar-subtitle {
+
+    color: #b9cce0;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    margin-bottom: 38px;
+
+    letter-spacing: .4px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav-button {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    margin-bottom: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #dce8f4;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+.nav-button:hover {
+
+    background:
+        rgba(255,255,255,.10);
+
+    transform:
+        translateX(3px);
+}
+
+
+.nav-button.active {
+
+    background: white;
+
+    color: #173f67;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,.12);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+
+    margin-left: 245px;
+
+    min-height: 100vh;
+
+    padding: 35px 45px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+
+header h1 {
+
+    color: #173f67;
+
+    font-size: 30px;
+}
+
+
+.header-description {
+
+    color: #7a8797;
+
+    font-size: 13px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   CLASS INFORMATION
+========================================= */
+
+.class-info {
+
+    background:
+        linear-gradient(
+            135deg,
+            #173f67,
+            #28618f
+        );
+
+    color: white;
+
+    border-radius: 18px;
+
+    padding: 25px 30px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(23,63,103,.15);
+}
+
+
+.class-info h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+
+.class-info p {
+
+    color: #e5eef7;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.dashboard-card {
+
+    background: white;
+
+    border-radius: 17px;
+
+    padding: 28px;
+
+    margin-bottom: 25px;
+
+    border:
+        1px solid #e4eaf1;
+
+    box-shadow:
+        0 8px 25px
+        rgba(36,57,80,.06);
+}
+
+
+.dashboard-card h2 {
+
+    color: #173f67;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+}
+
+
+.card-description {
+
+    color: #7b8796;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+
+    margin-top: 22px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    color: #526579;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+
+.form-input,
+.form-select {
+
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border:
+        1px solid #d9e1e9;
+
+    border-radius: 10px;
+
+    background: #fbfcfe;
+
+    color: #26354a;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: .2s;
+}
+
+
+.form-input:focus,
+.form-select:focus {
+
+    border-color: #173f67;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(23,63,103,.08);
+}
+
+
+/* =========================================
+   FILE UPLOAD
+========================================= */
+
+.file-upload {
+
+    border:
+        2px dashed #cbd8e5;
+
+    border-radius: 15px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: #f9fbfd;
+
+    transition: .2s;
+}
+
+
+.file-upload:hover {
+
+    border-color: #173f67;
+
+    background: #f4f8fc;
+}
+
+
+.file-icon {
+
+    font-size: 42px;
+
+    margin-bottom: 12px;
+}
+
+
+.file-upload h3 {
+
+    color: #173f67;
+
+    font-size: 16px;
+
+    margin-bottom: 7px;
+}
+
+
+.file-upload p {
+
+    color: #8793a2;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin-bottom: 18px;
+}
+
+
+.upload-button {
+
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background: #173f67;
+
+    color: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    transition: .2s;
+}
+
+
+.upload-button:hover {
+
+    background: #102c4c;
+
+    transform:
+        translateY(-1px);
+}
+
+
+#lessonFile {
+
+    display: none;
+}
+
+
+.file-name {
+
+    margin-top: 15px;
+
+    color: #526579;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    display: none;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submit-button {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #173f67;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.submit-button:hover {
+
+    background: #102c4c;
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================
+   LESSON RECORDS
+========================================= */
+
+.lesson-record {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px;
+
+    border-bottom:
+        1px solid #edf0f3;
+}
+
+
+.lesson-record:last-child {
+
+    border-bottom: none;
+}
+
+
+.lesson-info h3 {
+
+    color: #173f67;
+
+    font-size: 14px;
+
+    margin-bottom: 6px;
+}
+
+
+.lesson-info p {
+
+    color: #8793a2;
+
+    font-size: 11px;
+}
+
+
+.lesson-file {
+
+    padding: 7px 12px;
+
+    background: #eef4f9;
+
+    color: #173f67;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   EMPTY MESSAGE
+========================================= */
+
+.empty-message {
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    color: #8b96a5;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.notification {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    max-width: 350px;
+
+    padding: 15px 18px;
+
+    background: #173f67;
+
+    color: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.18);
+
+    font-size: 13px;
+
+    display: none;
+
+    z-index: 100;
+}
+
+
+.notification.show {
+
+    display: block;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 20px;
+    }
+
+
+    .sidebar-logo {
+
+        margin-bottom: 5px;
+    }
+
+
+    .nav-button {
+
+        display: inline-block;
+
+        width: auto;
+
+        margin-right: 5px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 20px;
+    }
+
+
+    header h1 {
+
+        font-size: 24px;
+    }
+
+
+    .lesson-record {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     SIDEBAR
+========================================= -->
+
+<div class="sidebar">
+
+    <div class="sidebar-logo">
+        FairLock
+    </div>
+
+    <div class="sidebar-subtitle">
+        Teacher Control Panel
+    </div>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-dashboard.html'"
+    >
+        🏠 Dashboard
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-schedule.html'"
+    >
+        🗓 Class Schedule
+    </button>
+
+
+    <button
+        class="nav-button active"
+        onclick="location.href='teacher-assessment.html'"
+    >
+        📝 Assessment
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-participation.html'"
+    >
+        📊 Participation
+    </button>
+
+
+    <button
+        class="nav-button"
+        onclick="location.href='teacher-settings.html'"
+    >
+        ⚙ Settings
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<div class="main-content">
+
+
+<header>
+
+    <div>
+
+        <h1>
+            Lesson & Assessment
+        </h1>
+
+        <p class="header-description">
+            Upload lessons for your enrolled students.
+        </p>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     CLASS INFORMATION
+========================================= -->
+
+<div class="class-info">
+
+    <h2>
+        🏫 Current Classroom
+    </h2>
+
+    <p>
+        School:
+        <strong id="schoolName">
+            No school selected
+        </strong>
+    </p>
+
+    <p>
+        Section:
+        <strong id="sectionName">
+            No section selected
+        </strong>
+    </p>
+
+</div>
+
+
+
+<!-- =========================================
+     UPLOAD LESSON
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        📚 Upload Lesson
+    </h2>
+
+    <p class="card-description">
+
+        Fill in the lesson title and subject,
+        then upload the lesson file.
+        The lesson will be associated with
+        your current school and section.
+
+    </p>
+
+
+    <!-- LESSON TITLE -->
+
+    <div class="form-group">
+
+        <label for="lessonTitle">
+            Lesson Title
+        </label>
+
+        <input
+            type="text"
+            id="lessonTitle"
+            class="form-input"
+            placeholder="Enter lesson title"
+        >
+
+    </div>
+
+
+
+    <!-- SUBJECT -->
+
+    <div class="form-group">
+
+        <label for="lessonSubject">
+            Subject
+        </label>
+
+        <select
+            id="lessonSubject"
+            class="form-select"
+        >
+
+            <option value="">
+                Select Subject
+            </option>
+
+            <option value="Mathematics">
+                Mathematics
+            </option>
+
+            <option value="Science">
+                Science
+            </option>
+
+            <option value="English">
+                English
+            </option>
+
+            <option value="Filipino">
+                Filipino
+            </option>
+
+            <option value="Araling Panlipunan">
+                Araling Panlipunan
+            </option>
+
+            <option value="TLE / ICT">
+                TLE / ICT
+            </option>
+
+            <option value="Research">
+                Research
+            </option>
+
+            <option value="ESP">
+                ESP
+            </option>
+
+            <option value="MAPEH">
+                MAPEH
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- FILE -->
+
+    <div class="form-group">
+
+        <label>
+            Lesson File
+        </label>
+
+
+        <div class="file-upload">
+
+            <div class="file-icon">
+                📄
+            </div>
+
+
+            <h3>
+                Upload Lesson File
+            </h3>
+
+
+            <p>
+                Upload a PDF, Word document,
+                PowerPoint presentation,
+                or other lesson file.
+            </p>
+
+
+            <label
+                for="lessonFile"
+                class="upload-button"
+            >
+                📎 Choose Lesson File
+            </label>
+
+
+            <input
+                type="file"
+                id="lessonFile"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"
+            >
+
+
+            <div
+                id="fileName"
+                class="file-name"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SUBMIT -->
+
+    <button
+        class="submit-button"
+        onclick="uploadLesson()"
+    >
+        📤 Upload Lesson
+    </button>
+
+</div>
+
+
+
+<!-- =========================================
+     UPLOADED LESSONS
+========================================= -->
+
+<div class="dashboard-card">
+
+    <h2>
+        📋 Uploaded Lessons
+    </h2>
+
+    <p class="card-description">
+
+        Lessons already uploaded for this
+        school and section.
+
+    </p>
+
+
+    <div
+        id="lessonList"
+        style="margin-top:20px;"
+    ></div>
+
+</div>
+
+
+
+</div>
+
+
+
+<!-- =========================================
+     NOTIFICATION
+========================================= -->
+
+<div
+    id="notification"
+    class="notification"
+></div>
+
+
+
+<script>
+
+/* =========================================
+   LOAD SCHOOL AND SECTION
+========================================= */
+
+function loadClassInformation() {
+
+    const school =
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+        ||
+        localStorage.getItem(
+            "teacherSchool"
+        )
+        ||
+        "No school selected";
+
+
+    const section =
+        localStorage.getItem(
+            "teacherSection"
+        )
+        ||
+        "No section selected";
+
+
+    document.getElementById(
+        "schoolName"
+    ).textContent =
+        school;
+
+
+    document.getElementById(
+        "sectionName"
+    ).textContent =
+        section;
+
+}
+
+
+/* =========================================
+   FILE NAME DISPLAY
+========================================= */
+
+document
+.getElementById(
+    "lessonFile"
+)
+.addEventListener(
+    "change",
+    function() {
+
+        const file =
+            this.files[0];
+
+
+        const fileName =
+            document.getElementById(
+                "fileName"
+            );
+
+
+        if (!file) {
+
+            fileName.style.display =
+                "none";
+
+            return;
+
+        }
+
+
+        fileName.textContent =
+            "Selected file: " +
+            file.name;
+
+
+        fileName.style.display =
+            "block";
+
+    }
+);
+
+
+/* =========================================
+   UPLOAD LESSON
+========================================= */
+
+function uploadLesson() {
+
+    const title =
+        document.getElementById(
+            "lessonTitle"
+        ).value.trim();
+
+
+    const subject =
+        document.getElementById(
+            "lessonSubject"
+        ).value;
+
+
+    const fileInput =
+        document.getElementById(
+            "lessonFile"
+        );
+
+
+    const file =
+        fileInput.files[0];
+
+
+    const school =
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+        ||
+        localStorage.getItem(
+            "teacherSchool"
+        )
+        ||
+        "";
+
+
+    const section =
+        localStorage.getItem(
+            "teacherSection"
+        )
+        ||
+        "";
+
+
+    /* ================================
+       VALIDATION
+    ================================= */
+
+    if (!title) {
+
+        showNotification(
+            "Please enter the lesson title."
+        );
+
+        return;
+
+    }
+
+
+    if (!subject) {
+
+        showNotification(
+            "Please select the subject."
+        );
+
+        return;
+
+    }
+
+
+    if (!file) {
+
+        showNotification(
+            "Please upload the lesson file."
+        );
+
+        return;
+
+    }
+
+
+    if (!school || !section) {
+
+        showNotification(
+            "Teacher school and section are not set."
+        );
+
+        return;
+
+    }
+
+
+    /*
+     * FileReader allows the prototype
+     * to save the uploaded lesson locally.
+     */
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+
+            const lessons =
+                JSON.parse(
+                    localStorage.getItem(
+                        "teacherLessons"
+                    )
+                ) || [];
+
+
+            const newLesson = {
+
+                id:
+                    Date.now(),
+
+                title:
+                    title,
+
+                subject:
+                    subject,
+
+                fileName:
+                    file.name,
+
+                fileType:
+                    file.type,
+
+                fileData:
+                    event.target.result,
+
+                school:
+                    school,
+
+                section:
+                    section,
+
+                uploadedAt:
+                    new Date().toISOString()
+
+            };
+
+
+            lessons.push(
+                newLesson
+            );
+
+
+            localStorage.setItem(
+                "teacherLessons",
+                JSON.stringify(
+                    lessons
+                )
+            );
+
+
+            /*
+             * Clear form
+             */
+
+            document.getElementById(
+                "lessonTitle"
+            ).value = "";
+
+
+            document.getElementById(
+                "lessonSubject"
+            ).value = "";
+
+
+            document.getElementById(
+                "lessonFile"
+            ).value = "";
+
+
+            document.getElementById(
+                "fileName"
+            ).style.display =
+                "none";
+
+
+            displayLessons();
+
+
+            showNotification(
+                "Lesson uploaded successfully."
+            );
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* =========================================
+   DISPLAY LESSONS
+========================================= */
+
+function displayLessons() {
+
+    const container =
+        document.getElementById(
+            "lessonList"
+        );
+
+
+    const allLessons =
+        JSON.parse(
+            localStorage.getItem(
+                "teacherLessons"
+            )
+        ) || [];
+
+
+    const school =
+        localStorage.getItem(
+            "teacherSchoolName"
+        )
+        ||
+        localStorage.getItem(
+            "teacherSchool"
+        )
+        ||
+        "";
+
+
+    const section =
+        localStorage.getItem(
+            "teacherSection"
+        )
+        ||
+        "";
+
+
+    const lessons =
+        allLessons.filter(
+            function(lesson) {
+
+                return (
+
+                    lesson.school
+                        .toLowerCase()
+                        ===
+                    school
+                        .toLowerCase()
+
+                    &&
+
+                    lesson.section
+                        .toLowerCase()
+                        ===
+                    section
+                        .toLowerCase()
+
+                );
+
+            }
+        );
+
+
+    if (
+        lessons.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty-message">
+
+                No lessons have been uploaded
+                for this section yet.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    lessons
+        .slice()
+        .reverse()
+        .forEach(
+            function(lesson) {
+
+                html += `
+
+                    <div class="lesson-record">
+
+                        <div class="lesson-info">
+
+                            <h3>
+                                ${escapeHTML(
+                                    lesson.title
+                                )}
+                            </h3>
+
+                            <p>
+                                Subject:
+                                ${escapeHTML(
+                                    lesson.subject
+                                )}
+                            </p>
+
+                            <p style="margin-top:4px;">
+                                File:
+                                ${escapeHTML(
+                                    lesson.fileName
+                                )}
+                            </p>
+
+                        </div>
+
+
+                        <span class="lesson-file">
+                            📄
+                            ${escapeHTML(
+                                lesson.fileName
+                            )}
+                        </span>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+    container.innerHTML =
+        html;
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+function showNotification(
+    message
+) {
+
+    const notification =
+        document.getElementById(
+            "notification"
+        );
+
+
+    notification.textContent =
+        message;
+
+
+    notification.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function() {
+
+            notification.classList.remove(
+                "show"
+            );
+
+        },
+        3000
+    );
+
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+loadClassInformation();
+
+displayLessons();
+
+</script>
+
+
+</body>
+
+</html>
